@@ -1,13 +1,14 @@
 ---
 title: "kernoid: One Sovereign Core for Email, Identity and Storage"
-version: "v0.2 (draft)"
-date: "October 2026"
+version: "v0.3 (draft)"
+date: "November 2026"
 status: Draft
 ---
 
 > [!NOTE]
-> v0.2 in review. All chapters are drafted (2026-10-22); every chapter still has OPEN points – see the section
-> "Open points" at the end. The v0.1 text is kept outside the repository (working folder `drafts/`).
+> v0.3 in review: brought up to kernoid 0.6 (2026-11-21) – kernoid's own code throughout, the roadmap up to 0.6, the
+> licences of the web app and the app kit. All chapters are drafted (2026-10-22); every chapter still has OPEN points
+> – see the section "Open points" at the end. The v0.1 text is kept outside the repository (working folder `drafts/`).
 
 # Executive Summary
 
@@ -19,6 +20,11 @@ less[^heads-in-clouds]. Switching away is hard not
 because good free software is missing, but because the free building blocks are separate systems: one for mail, one
 for identity, one for files – each with its own users, its own administration and its own operations.
 
+**The dependency has a price, and it showed again.** On 12 November 2026 Microsoft 365 failed worldwide – mail above
+all, Teams and Copilot in parts – and almost a day later Microsoft was still restoring its services[^outage]. An
+organisation that rents its core depends on one provider's operations, on its prices and on the law of the country
+that provider is based in (see The Problem).
+
 **kernoid is one system for that core.** kernoid is a self-hostable cloud application, written in Rust, that combines
 an email and collaboration server with an identity provider and storage – as one program with one data model:
 
@@ -28,11 +34,12 @@ an email and collaboration server with an identity provider and storage – as o
 - **one operation** – one application to deploy, update and monitor, built for containers and Kubernetes, with
   PostgreSQL for data and S3-compatible object storage for messages and files.
 
-**Built on proven free software.** kernoid does not start from zero. It takes over what it can from two mature
-projects under the GNU AGPL-3.0: from **Stalwart**, a mail and collaboration server written in Rust (SMTP, IMAP, JMAP,
-CalDAV, CardDAV, WebDAV)[^stalwart], and from **Zitadel**, an identity provider with OpenID Connect, SAML 2.0,
-SCIM 2.0 and passkeys[^zitadel]. kernoid reuses Stalwart's AGPL-licensed code where it fits and carries Zitadel's
-concepts and protocol logic over to Rust – with the attribution both licences require.
+**Learned from proven free software, written as its own.** kernoid did not start from zero. It started from two
+mature projects under the GNU AGPL-3.0: **Stalwart**, a mail and collaboration server written in Rust (SMTP, IMAP,
+JMAP, CalDAV, CardDAV, WebDAV)[^stalwart], and **Zitadel**, an identity provider with OpenID Connect, SAML 2.0,
+SCIM 2.0 and passkeys[^zitadel]. Its first releases took over parts of Stalwart's code; since version 0.6 (November
+2026) every line of kernoid is its own, written from the RFCs and specifications. What it owes both projects – their
+concepts, and Zitadel's model of identity above all – it says by name.
 
 **Everything included, for everyone.** kernoid is free software under the GNU AGPL-3.0, and the free
 release is the full product: single sign-on, provisioning, multi-tenancy and clustering are part of it – the very
@@ -50,6 +57,9 @@ is stable, falkOSS will run its own email on it.
 > Merges v0.1 "The Problem" and "Why Existing Solutions Fail". Dropped from v0.1: all unsourced statistics (95 %,
 > 68 %, 67 %, 23 %, 34 %, 1.2 FTE, 47 SaaS), the example of a public-sector suite, "The Window Is Closing", the claims about
 > Nextcloud and Keycloak (SAML and SSO are free in both).
+> Added 2026-11-13: the outage of 12 November 2026, the hearing in the French Senate, the rulings on data
+> protection, the figures on dependency, AI assistants, Schleswig-Holstein and the Commission's proposal – every
+> statement with a source checked that day. Recheck the outage once Microsoft's report is published.
 
 ## Whoever runs the core holds the keys
 
@@ -59,10 +69,78 @@ Whoever operates mail and identity can let people in and lock them out – every
 
 That is not a theoretical risk. Providers based in the United States must hand over data on request "regardless of
 whether such communication, record, or other information is located within or outside of the United States"[^cloud-act]
-– a European data centre does not change that. And in May 2025 the chief prosecutor of the International Criminal
-Court lost access to his Microsoft email after the US sanctioned the court; Microsoft states that it never stopped its
-services to the court itself[^icc]. Whatever happened in detail: an organisation that does not
-run its core itself does not decide alone who keeps access to it.
+– a European data centre does not change that. Microsoft says so itself: asked under oath in the French Senate in
+June 2025 whether he could guarantee that data of French citizens would never be handed over on an order of the US
+government without the explicit agreement of the French authorities, the company's director of public and legal
+affairs in France answered: "No, I cannot guarantee it, but, once again, it has never happened so far."[^senat]
+
+And in May 2025 the chief prosecutor of the International Criminal Court lost access to his Microsoft email after the
+US sanctioned the court; Microsoft states that it never stopped its services to the court itself[^icc]. Whatever
+happened in detail: an organisation that does not run its core itself does not decide alone who keeps access to it.
+
+Whether such services can be used lawfully at all has kept courts and regulators busy for a decade. The Court of
+Justice of the European Union declared the first two frameworks for transferring personal data to the United States
+invalid, in 2015 and in 2020; the third was upheld at first instance in September 2025, and an appeal was
+lodged[^dpf] **[OPEN: state of the appeal at publication]**. In March 2024 the European Data Protection Supervisor
+found that the European Commission itself had infringed data protection law in using Microsoft 365, and ordered it to
+suspend the data flows to countries outside the EU and the EEA without an adequacy decision; it took a formal
+decision, changed contracts and sixteen months until the supervisor found the infringements remedied[^edps].
+
+## When one provider stops, everyone stops
+
+On Thursday, 12 November 2026, Microsoft 365 failed worldwide. Microsoft's advisory named Exchange Online, Teams,
+SharePoint Online, Copilot and Defender; within about an hour, reports had come in from 74 countries and territories.
+More than twelve hours later Microsoft spoke of only "marginal success" in restoring its services; almost a day after
+the start it was still at work and had extended to 48 hours the time for which delayed mail is kept and tried again.
+Among those reported as hit were government systems in Singapore and Japan, the Supreme Court of the Philippines,
+Australia's federal police and parts of Britain's National Health Service. Microsoft says it has found no malicious
+activity behind the failure, apologised and announced a report **[OPEN: cause and total duration, once Microsoft's
+report is published]**. It was not the first failure of the year: in January Microsoft 365 was down across North
+America for almost ten hours, and in late August thousands of Outlook users worldwide were locked out of their
+mailboxes[^outage].
+
+Running the core oneself does not prevent failures – servers fail everywhere. It changes what a failure is. When one
+worldwide service stops, organisations in dozens of countries stop in the same hour, and their administrators can do
+little more than wait for the provider. When an organisation's own installation stops, it stops alone – and the
+organisation, or the operator it has chosen, decides beforehand what to spend on preventing that, and afterwards how
+to recover: from its backup, on other machines, with another provider.
+
+## The dependency grows
+
+Left alone, the dependency does not shrink:
+
+- **In money.** The German federal administration and the bodies it funds obtained Microsoft licences worth 481.4
+  million euros in 2025 – after 347.7 million in 2024 and 274.1 million in 2023. For the federal states and the
+  municipalities the government has no reliable figures[^bund-licences].
+- **In the market.** European providers hold about 15 % of Europe's cloud market, down from 29 % in 2017; Amazon,
+  Microsoft and Google together hold 70 %[^synergy].
+- **In layers.** Office software now brings its AI assistant along: Microsoft 365 Copilot was among the services that
+  failed on 12 November. Two days earlier the US company Anthropic had added spreadsheets and whiteboards to its
+  assistant Claude – "a step closer to being a complete office suite", as one trade publication put
+  it[^claude-office]. A new supplier is not a new jurisdiction: for its business products Anthropic states that "data
+  is stored in the US"[^anthropic-data]. And the layers hang on each other – the failure of 12 November also hit
+  integrations that OpenAI and Anthropic rely on[^outage].
+
+An assistant is only as useful as the mail, the calendars and the files it may read. So the core becomes more
+valuable with every layer built on it – and the question of who runs it more important.
+
+## Leaving is possible – and it is work
+
+Organisations draw their conclusions. The German state of Schleswig-Holstein moved the mail of its administration
+from Microsoft Exchange and Outlook to Open-Xchange and Thunderbird: more than 40,000 mailboxes with well over 100
+million mails and calendar entries, in six months, completed at the beginning of October 2025. "We want to become
+independent of large tech companies," said the minister responsible – who had also admitted errors during the move in
+a letter to all employees; they had complained about downtime and delayed mail. SharePoint is being replaced
+separately, by Nextcloud[^sh].
+
+Lawmakers follow. In June 2026 the European Commission proposed a Cloud and AI Development Act: public bodies would
+choose cloud services by four levels of assurance – from the second level on with demonstrated independence from
+third countries – and encourage the use of open-source components. The proposal is now with the European Parliament
+and the Council[^cada].
+
+The debate is loudest in Europe, but the problem is not a European one: it is the same for every organisation whose
+core runs under another country's law and on another company's machines. The way out is the same everywhere, too – it
+leads through free software, and it is work, because of what that free software is made of.
 
 ## Free building blocks, separate systems
 
@@ -141,8 +219,9 @@ features back (see Governance and Funding).
 
 ## Apps and protocol
 
-kernoid comes with **first-party apps**: the web app and the terminal app, and – with the first stable release –
-one app for desktop and mobile, built with Flutter for macOS, iOS, Linux, Android and Windows. The web app is a
+kernoid comes with **first-party apps**: the web app and the terminal app, and one app for desktop and mobile, built
+with Flutter for macOS, iOS, Linux, Android and Windows – published as an unsigned preview with each pre-release, in
+the app stores with the first stable release. The web app is a
 progressive web app written in TypeScript; with it comes a **TypeScript SDK**, so that anyone can build kernoid's
 login, or more, into their own web application. The terminal app and the desktop and mobile app build on a **Rust
 SDK**: the protocol, file sync and end-to-end encryption, published as libraries anyone can use. End-to-end
@@ -151,21 +230,21 @@ encryption is a focus of the apps: what one sets up by hand in other mail progra
 The apps speak an **open, documented protocol**; anyone can write their own apps and clients against it, and existing
 clients keep working through the standard protocols (IMAP, JMAP, CalDAV, CardDAV, WebDAV).
 
-For file sync, kernoid adopts an existing open protocol: **JMAP for files** (`FileNode`, an IETF draft), so that one
-protocol family serves mail, calendars, contacts and files; WebDAV serves the programs that speak it.
+For file sync, kernoid adopts an existing open protocol: **JMAP for files** (`FileNode`, an IETF
+draft[^filenode]), so that one protocol family serves mail, calendars, contacts and files; WebDAV serves the programs
+that speak it.
 
 The licences are split on purpose:
 
 | Part | Licence | Why |
 |---|---|---|
-| Server (kernoid) | GNU AGPL-3.0-or-later; code taken over from Stalwart and Zitadel stays AGPL-3.0-only | whoever offers kernoid as a service must share their changes |
-| Terminal app | GNU AGPL-3.0-or-later | it lives with the server and builds on the MIT libraries |
-| Web, desktop and mobile apps, client libraries (SDKs) | MIT | apps can be distributed through app stores; anyone can build on them |
+| Server (kernoid) | GNU AGPL-3.0-or-later | whoever offers kernoid as a service must share their changes |
+| Web app and terminal app | GNU AGPL-3.0-or-later | they live with the server – the web app is served by it – and use only the protocol and the MIT libraries |
+| App for desktop and mobile, the app kit and the client libraries (SDKs) | MIT | the app can be distributed through app stores; anyone can build on them |
 | Protocol specification | CC BY 4.0, freely implementable | no client depends on kernoid's own apps |
 
-The apps are decoupled from the server: they share no AGPL code with it, only the protocol. Code taken over from
-Stalwart or Zitadel therefore stays in the server. The terminal app is under the server's licence, but it too uses
-only the MIT libraries, not the server's code.
+The apps are decoupled from the server: they share no code with it, only the protocol. The web app and the terminal
+app are under the server's licence, but they too use only the protocol and the MIT libraries, not the server's code.
 
 ## No lock-in, not even to kernoid
 
@@ -175,8 +254,9 @@ into kernoid take it out again. An organisation that leaves kernoid takes its da
 
 ## Where it comes from
 
-kernoid stands on the work of others and says so: it takes over **Stalwart**'s AGPL code for mail and collaboration
-and carries **Zitadel**'s concepts and logic for identity over to Rust – see Building on Stalwart and Zitadel.
+kernoid stands on the work of others and says so: it began with **Stalwart**'s code for mail and collaboration and
+carries **Zitadel**'s concepts for identity over to Rust; since 0.6 its code is its own – see Learning from Stalwart
+and Zitadel.
 
 ## The name
 
@@ -208,8 +288,9 @@ kernel and monoid make kernoid.
 ## Why Rust
 
 kernoid handles the most sensitive data an organisation has: its mail and its accounts. Rust removes whole classes
-of memory-safety bugs, delivers the performance needed to serve many tenants from few machines, and lets kernoid
-build directly on Stalwart's existing Rust code.
+of memory-safety bugs – the kind of mistake, with pointers in C and C++, behind around 70 % of the high-severity
+security bugs in the Chromium browser[^memory-safety]. It delivers the performance needed to serve many tenants from
+few machines, and one language runs from the server to the core the apps share.
 
 # Architecture
 
@@ -310,8 +391,8 @@ policy and supported versions]**.
 
 - **Memory safety:** written in Rust, see Why Rust.
 - **In transit:** TLS for every protocol, MTA-STS and DANE for mail between servers. Every TLS connection prefers a
-  key exchange that quantum computers cannot break later (ML-KEM together with X25519), and falls back to X25519 for
-  the other side's sake. kernoid terminates TLS itself
+  key exchange that quantum computers cannot break later (ML-KEM[^ml-kem] together with X25519), and falls back to
+  X25519 for the other side's sake. kernoid terminates TLS itself
   or runs behind a reverse proxy such as Caddy, nginx or Traefik; it believes forwarded headers only from proxies
   it is configured to trust.
 - **At rest:** kernoid encrypts message and file content itself, with a key per tenant, before it goes to object
@@ -329,78 +410,80 @@ policy and supported versions]**.
 - **Review:** an external security audit takes place before 1.0, and its results are published **[OPEN: funding of
   the audit]**.
 
-# Building on Stalwart and Zitadel
+# Learning from Stalwart and Zitadel
 
 > [!NOTE]
 > Decided 2026-10-22: kernoid's own files AGPL-3.0-or-later, taken-over files keep AGPL-3.0-only; code ported from
-> Zitadel's source counts as a derivative work. Stalwart figures come from counting the SPDX headers of the `.rs`
-> files on `main` at commit `aa47d8e` (2026-10-22) – recount before publication.
+> Zitadel's source counts as a derivative work. Rewritten 2026-11-21 for kernoid 0.6: everything taken over is
+> replaced by kernoid's own code. Stalwart figures come from counting the SPDX headers of the `.rs` files on `main`
+> at commit `aa47d8e` (2026-10-22).
 
-kernoid does not start from zero. Two mature free projects have solved large parts of what it needs: Stalwart for
-mail and collaboration, Zitadel for identity. This chapter says what kernoid takes from them, under which rules, and
-how it deals with both projects.
+kernoid did not start from zero. Two mature free projects had solved large parts of what it needs: Stalwart for mail
+and collaboration, Zitadel for identity. This chapter says what kernoid learned and took from them, how that changed,
+and how it deals with both projects.
 
-## Stalwart: code
+## Stalwart: from taken-over code to kernoid's own
 
-Stalwart is a mail and collaboration server written in Rust[^stalwart]. kernoid takes over Stalwart code where it
-fits – above all the protocols (SMTP, IMAP, JMAP, CalDAV, CardDAV, WebDAV) and mail filtering. kernoid copies the
-selected parts **once** into its own repository, removes everything under the enterprise licence and adapts the code
-to its own data model; it does not merge Stalwart's later changes. So far kernoid has taken over the protocol
-parsers for IMAP and for WebDAV, CalDAV and CardDAV, DANE, and parts of the calendar logic (filters, free-busy);
-Stalwart's libraries for parsing, authenticating, building and sending mail and for calendars and contacts are
-dependencies under Apache-2.0 or MIT.
+Stalwart is a mail and collaboration server written in Rust[^stalwart]. To get going, kernoid's first releases took
+over Stalwart code where it fitted – copied **once**, without anything under the enterprise licence, and adapted to
+kernoid's own data model: the protocol parsers for IMAP and for WebDAV, CalDAV and CardDAV, the SMTP session and
+client, DANE and MTA-STS, threading, scheduling, the calendar logic and Stalwart's libraries for calendars, contacts
+and Sieve; its libraries for parsing, authenticating, building and sending mail were dependencies.
+
+With version 0.6 (November 2026) kernoid replaced all of it with its own code, written from the RFCs and
+specifications without reading the code it replaced: the protocols, mail authentication (SPF, DKIM, DMARC, ARC), the
+reading and writing of messages, Sieve, calendars and contacts (`kernoid-pim`) – and beyond Stalwart, passkeys,
+XML signatures for SAML, LDAP, ACME and the client for object storage. Since then kernoid contains no code of
+Stalwart's and depends on none of its libraries.
 
 Stalwart is published under two licences, and every source file says which applies[^stalwart-spdx]:
 
-| Files (Rust, `main`, 2026-10-22) | Licence | kernoid |
+| Files (Rust, `main`, 2026-10-22) | Licence | kernoid, while it took code over |
 |---|---|---|
-| 907 | `AGPL-3.0-only OR LicenseRef-SEL` – free choice | takes them under the AGPL-3.0 |
-| 102 | `LicenseRef-SEL` only (Stalwart Enterprise License) | takes nothing – among them all of SCIM |
-| 52 of the 907 | contain sections marked `SPDX-SnippetBegin` … `SPDX-SnippetEnd` under `LicenseRef-SEL` | removes these sections |
+| 907 | `AGPL-3.0-only OR LicenseRef-SEL` – free choice | took them under the AGPL-3.0 |
+| 102 | `LicenseRef-SEL` only (Stalwart Enterprise License) | took nothing – among them all of SCIM |
+| 52 of the 907 | contain sections marked `SPDX-SnippetBegin` … `SPDX-SnippetEnd` under `LicenseRef-SEL` | removed these sections |
 
-What Stalwart reserves for its enterprise edition – SCIM provisioning, parts of multi-tenancy – kernoid writes
-itself. An automated check keeps the rule: no file and no section under `LicenseRef-SEL` ever enters kernoid's
-repository – every change is checked for it automatically before it is merged.
+What Stalwart reserves for its enterprise edition – SCIM provisioning, parts of multi-tenancy – kernoid wrote itself
+from the start. An automated check still keeps the rule: no file and no section under `LicenseRef-SEL` ever enters
+kernoid's repository.
 
-## Zitadel: concepts and logic
+## Zitadel: concepts
 
 Zitadel is an identity provider written in Go, under AGPL-3.0-only; some parts are under Apache-2.0 (API definitions,
 documentation) or MIT (the login application, client packages)[^zitadel-licensing]. kernoid carries over Zitadel's
 event model, its multi-tenancy, its projects and project grants, its login names and the linking of external logins,
-and the logic of its protocols – OpenID Connect, OAuth 2.0, SAML 2.0, SCIM 2.0 – and rewrites them in Rust.
+and the shape of its protocols – OpenID Connect, OAuth 2.0, SAML 2.0, SCIM 2.0 – and implements them in Rust from the
+specifications and Zitadel's documentation. No code has been ported from Zitadel's source.
 
-A translation from Go to Rust is still a derivative work. kernoid therefore draws a clear line: **code written while
-reading Zitadel's source is marked as derived from Zitadel** and keeps its licence and copyright notice. What kernoid
-builds only from specifications and documentation is its own code.
-
+A translation from Go to Rust would still be a derivative work. kernoid therefore keeps a clear line: **code written
+while reading Zitadel's source would be marked as derived from Zitadel** and keep its licence and copyright notice.
 kernoid's login page is its own, written for kernoid; it takes nothing from Zitadel's login application.
 
 ## Licences in one repository
 
-- **kernoid's own code** is under the AGPL-3.0-or-later.
-- **Code taken over** from Stalwart or derived from Zitadel keeps the AGPL-3.0-only, its copyright notice and a note
-  of its origin.
-- **The server as a whole** is therefore distributed under the AGPL-3.0. A move to a later version of the AGPL would
-  only be possible once the taken-over code is replaced.
+- **kernoid's own code** is under the AGPL-3.0-or-later – since 0.6 that is all of the server, the web app and the
+  terminal app; the app kit and the app for desktop and mobile are under MIT.
+- **Code taken over** in the future – from Stalwart or derived from Zitadel – would keep the AGPL-3.0-only, its
+  copyright notice and a note of its origin.
 - **The apps are not affected:** they share no code with the server (see Apps and protocol).
 
 Every file names its licence and its authors in SPDX headers; a credits file
-([CREDITS.md](https://github.com/kernoid/kernoid/blob/main/CREDITS.md)) lists both projects and what kernoid took
-from them. kernoid follows the REUSE specification, so every file's licence and copyright can be checked by
+([CREDITS.md](https://github.com/kernoid/kernoid/blob/main/CREDITS.md)) tells what kernoid took from whom, and when it
+was replaced. kernoid follows the REUSE specification, so every file's licence and copyright can be checked by
 machine[^reuse].
 
 ## Working with the upstreams
 
-kernoid is not a fork that follows Stalwart or Zitadel release by release. Code that kernoid takes over becomes part
-of kernoid and develops on its own. Fixes found along the way go back where the projects accept them:
+kernoid is not a fork that follows Stalwart or Zitadel release by release. What it learns along the way goes back
+where the projects accept it:
 
 - **Zitadel** accepts contributions under Apache-2.0[^zitadel-licensing].
 - **Stalwart** currently accepts only bug fixes and translations, only from contributors it has vouched for, only
   under its Fiduciary Contributor License Agreement, and no AI-generated code[^stalwart-contributing]. kernoid
-  reports what it finds and offers fixes within these rules.
+  reports what it finds within these rules.
 
-Security fixes in both projects concern kernoid as well: kernoid follows the security advisories of both and checks
-every fix against the code it took over. **[OPEN: contact with both projects before publication]**
+**[OPEN: contact with both projects before publication]**
 
 # Integrations
 
@@ -495,9 +578,9 @@ notarisation, a draft]**:
 
 | Part | Licence |
 |---|---|
-| Server | GNU AGPL-3.0-or-later; code taken over from Stalwart and Zitadel AGPL-3.0-only (see Building on Stalwart and Zitadel) |
-| Terminal app | GNU AGPL-3.0-or-later |
-| Web, desktop and mobile apps, client libraries | MIT |
+| Server | GNU AGPL-3.0-or-later (see Learning from Stalwart and Zitadel) |
+| Web app and terminal app | GNU AGPL-3.0-or-later |
+| App for desktop and mobile, app kit, client libraries | MIT |
 | Protocol specification | CC BY 4.0 |
 | Documentation and this whitepaper | CC BY 4.0 – like the specification, so that text moves freely between them |
 | Logo and icons (the artwork) | CC BY-ND 4.0 – to be passed on unchanged |
@@ -536,20 +619,24 @@ stable.
 > falkOSS itself. Files, calendars and contacts came forward into 0.1; virus scanning and Jitsi come with
 > 0.2. Earlier: decided 2026-10-23, the modules come in the order below. Changed 2026-10-30: the app for desktop and
 > mobile is built now and comes with 1.0; 1.0 comes once falkOSS is incorporated and holds the app stores' developer
-> accounts – no longer "summer 2027".
+> accounts – no longer "summer 2027". Updated 2026-11-21: 0.2 to 0.6 released.
 
 The order is fixed; the timing is an aim, not a promise – with fewer people or less money, it moves.
 
 | Phase | Version | Content |
 |---|---|---|
 | Pre-release | 0.1 (released 2026-10-28) | identity and single sign-on, mail, calendars and contacts, files, the web app and a terminal app |
-| | 0.2 | the core completed: public links, resumable uploads, LDAP, the Kubernetes operator; end-to-end encryption; virus scanning and Jitsi as the first modules |
+| | 0.2 (released 2026-10-30) | the core completed: public links, resumable uploads, LDAP, the Kubernetes operator; end-to-end encryption; virus scanning and Jitsi as the first modules |
+| | 0.3 (released 2026-11-04) | files in the system: folders of a computer kept in step, the stores in the system's file managers |
+| | 0.5 (released 2026-11-20) | a suite of building blocks: an installation runs only the services it wants; other programs log in with kernoid or build its identity in; end-to-end encrypted vaults on spaces with a relay |
+| | 0.6 (released 2026-11-21) | kernoid's own code throughout, written from the RFCs; the server's building blocks on crates.io |
 | | further 0.x | WOPI, external key management, DNS automation, moving over; actions and hooks; the app for desktop and mobile; external security audit |
 | Stable | 1.0, once falkOSS is incorporated and holds the app stores' developer accounts | ready for production, with the app for desktop and mobile; falkOSS runs its own email, logins and files on it |
 
 Throughout the pre-release phase, kernoid's own apps are the **web app** and the **terminal app**; they are made as
-good as the core. The **app for desktop and mobile** is built alongside and released with 1.0 – publishing it in the
-app stores needs falkOSS as a legal entity with developer accounts. Everything else connects over the open
+good as the core. The **app for desktop and mobile** is built alongside and comes as an unsigned preview with each
+pre-release; in the app stores it comes with 1.0 – publishing it there needs falkOSS as a legal entity with developer
+accounts. Everything else connects over the open
 protocols.
 
 ## 0.1 – the first pre-release
@@ -578,6 +665,18 @@ Pre-releases are for testing, not for production data.
 
 Push notifications without any provider's account – Web Push for the web app, UnifiedPush for Android – follow in 0.x
 (RFC 0007).
+
+## 0.3 to 0.6
+
+- **0.3** – files in the system: folders of a computer kept in step with kernoid, the stores in Android's Files app
+  and in Windows Explorer; in Finder and the iPhone's Files app once the app is signed
+- **0.5** – a suite of building blocks (RFC 0008): each installation runs only the services it wants, down to
+  identity alone or a relay alone; other programs log in with kernoid or build its identity into their own server
+  (RFC 0009); the foundation of end-to-end encrypted spaces and a relay (RFC 0010, 0012), with vaults on spaces in the
+  web app, the terminal app and the app; the parts apps use as one kit under MIT (RFC 0011)
+- **0.6** – kernoid's own code throughout: everything taken over from Stalwart, and the libraries for calendars and
+  contacts, mail, Sieve, passkeys, SAML signatures, LDAP, ACME and object storage, replaced by code written from the
+  RFCs and specifications – no OpenSSL any more; the server's crates on crates.io
 
 ## Until stable
 
@@ -639,7 +738,8 @@ the Developer Certificate of Origin.
 ## Public sector and funders
 
 kernoid is free software for a core every administration needs. Public bodies can fund its development, test it in
-pilots and ask for open standards in procurement.
+pilots and ask for open standards in procurement. Should the Cloud and AI Development Act become law as the European
+Commission proposed it, they will be asked to encourage open-source components themselves (see The Problem).
 
 ## Contact
 
@@ -659,8 +759,15 @@ Questions and corrections to this whitepaper are welcome as issues or pull reque
 - **Sources:** only named footnotes (`[^stalwart]`), each with the date it was checked; a statement without a source
   is marked **OPEN**. v0.1 "References" and its numbered footnotes are dropped. Two footnotes in a row render as one
   number (e.g. "56") – merge them into one.
-- **Before publication:** recount Stalwart's SPDX headers; read Collabora's SDK documentation in a browser (blocks
+- **Before publication:** read Collabora's SDK documentation in a browser (blocks
   automated access); falkOSS resolution on kernoid; state of incorporation.
+- **Recheck, added 2026-11-13:** the outage of 12 November 2026 against Microsoft's own report (cause, duration – on
+  2026-11-13 only press reports and Microsoft's advisory as quoted there); the appeal against the EU–US Data Privacy
+  Framework (C-703/25 P according to secondary sources, not checked at the court); the Cloud and AI Development Act
+  (the proposal's own text was not read, only the Parliament's summary and a law firm's commentary); where Anthropic
+  stores data. The German licence figures come from press reports of a government answer, not from the answer itself.
+- **Left out on purpose:** the International Criminal Court's later change of office software; "not compliant with
+  the GDPR" for any named product – no decision of an authority or court was found that says so.
 
 [^stalwart]: Stalwart, README of `stalwartlabs/stalwart` (AGPL-3.0 and SELv2), checked 2026-10-22: <https://github.com/stalwartlabs/stalwart>
 [^zitadel]: Zitadel, README of `zitadel/zitadel` (AGPL-3.0), checked 2026-10-22: <https://github.com/zitadel/zitadel>
@@ -682,3 +789,16 @@ Questions and corrections to this whitepaper are welcome as issues or pull reque
 [^nlnet]: NLnet, "Propose a project", checked 2026-10-22: <https://nlnet.nl/propose/>
 [^heads-in-clouds]: Fiebig et al., "Heads in the Clouds? Measuring Universities' Migration to Public Clouds", Proceedings on Privacy Enhancing Technologies 2023(2) (MX records of universities), checked 2026-10-22: <https://arxiv.org/abs/2104.09462>
 [^reuse]: REUSE Specification, Free Software Foundation Europe, checked 2026-10-22: <https://reuse.software/spec/>
+[^outage]: BleepingComputer, "Massive Microsoft 365 outage disrupts Outlook, Teams, Copilot worldwide", 12 November 2026, updated 13 November (Microsoft's advisory MO1550821): <https://www.bleepingcomputer.com/news/microsoft/massive-microsoft-365-outage-disrupts-outlook-teams-copilot-worldwide/>; Al Jazeera, "Microsoft hit by global outages: What happened and why?", 13 November 2026 (countries according to Downdetector, affected bodies, earlier failures, integrations): <https://www.aljazeera.com/news/2026/11/13/microsoft-hit-by-global-outages-what-happened-and-why>; CNBC, "Microsoft apologizes for massive outage that took down Outlook and other 365 services", 12 November 2026, updated 13 November (duration, delayed mail, National Health Service, report announced), all checked 2026-11-13: <https://www.cnbc.com/2026/11/12/microsoft-outage-outlook-aws-google.html>
+[^senat]: Sénat (France), committee of inquiry on public procurement, hearing of Microsoft France on 10 June 2025, record – the question concerned data entrusted to Microsoft through the public purchasing agency UGAP; answer in the original: « Non, je ne peux pas le garantir, mais, encore une fois, cela ne s'est encore jamais produit. » (own translation), checked 2026-11-13: <https://www.senat.fr/compte-rendu-commissions/20250609/ce_commande_publique.html>
+[^dpf]: WilmerHale, "European Court of Justice to Review Challenge to EU-U.S. Data Privacy Framework", 1 December 2025 (Schrems I 2015, Schrems II 2020; General Court, judgment of 3 September 2025 in Latombe v Commission; appeal of 31 October 2025), checked 2026-11-13: <https://www.wilmerhale.com/en/insights/blogs/wilmerhale-privacy-and-cybersecurity-law/20251201-european-court-of-justice-to-review-challenge-to-eu-us-data-privacy-framework>
+[^edps]: European Data Protection Supervisor, press release "European Commission's use of Microsoft 365 infringes data protection law for EU institutions and bodies", 11 March 2024 (decision of 8 March 2024): <https://www.edps.europa.eu/press-publications/press-news/press-releases/2024/european-commissions-use-microsoft-365-infringes-data-protection-law-eu-institutions-and-bodies_en>; press release "European Commission brings use of Microsoft 365 into compliance with data protection rules for EU institutions and bodies", 28 July 2025 (letter of 11 July 2025), checked 2026-11-13: <https://www.edps.europa.eu/press-publications/press-news/press-releases/2025/european-commission-brings-use-microsoft-365-compliance-data-protection-rules-eu-institutions-and-bodies_en>
+[^bund-licences]: Stuttgarter Zeitung/AFP, "Bund gibt 2025 über 481 Millionen Euro für Microsoft-Lizenzen aus", 9 February 2026 (answer of the federal government to a written parliamentary question; the group of bodies counted is wider than in earlier answers): <https://www.stuttgarter-zeitung.de/wissen/geld-spielt-offenbar-keine-rolle-bund-gibt-2025-ueber-481-millionen-euro-fuer-microsoft-lizenzen-78971883.html>; heise online, "Microsoft Dependency: Federal Government Pays near 500 Million Euros in One Year", 10 February 2026, checked 2026-11-13: <https://heise.de/-11171050>
+[^synergy]: Synergy Research Group, "European Cloud Providers' Local Market Share Now Holds Steady at 15%", 24 July 2025, checked 2026-11-13: <https://www.srgresearch.com/articles/european-cloud-providers-local-market-share-now-holds-steady-at-15>
+[^claude-office]: Anthropic, "Introducing Claude Whiteboards, Claude Sheets, and Claude Data", 10 November 2026: <https://claude.com/blog/sheets-whiteboards-data>; quotation: Reworked, "Anthropic Wants to Turn Claude Into an AI Office Suite", 10 November 2026, checked 2026-11-13: <https://www.reworked.co/digital-workplace/anthropic-turns-claude-into-an-ai-office-suite/>
+[^anthropic-data]: Anthropic Privacy Center, "Where are your servers located? Do you host your models on EU servers?", dated 15 June 2026 (commercial products; requests may be routed to "select countries in the US, Europe, Asia and Australia"), checked 2026-11-13: <https://privacy.claude.com/en/articles/7996890-where-are-your-servers-located-do-you-host-your-models-on-eu-servers>
+[^sh]: heise online, "Schleswig-Holstein's e-mail systems converted to open source", 7 October 2025, checked 2026-11-13: <https://heise.de/-10733737>
+[^cada]: European Parliament, Legislative Observatory, procedure 2026/0138(COD), "Cloud and AI Development Act" (Commission proposal of 3 June 2026): <https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1903654>; Jones Day, "European Commission's Proposed Cloud Sovereignty Framework Creates New Compliance Tiers for Software Providers", June 2026 (assurance levels, open-source components, state of the procedure), checked 2026-11-13: <https://www.jonesday.com/en/insights/2026/06/european-commissions-proposed-cloud-sovereignty-framework-creates-new-compliance-tiers-for-software-providers>
+[^filenode]: IETF, JMAP working group, "JMAP File Storage extension", `draft-ietf-jmap-filenode` (version 20 of 2 November 2026), checked 2026-11-13: <https://datatracker.ietf.org/doc/draft-ietf-jmap-filenode/>
+[^memory-safety]: The Chromium Projects, "Memory safety" (analysis of 912 security bugs of high or critical severity since 2015), checked 2026-11-13: <https://www.chromium.org/Home/chromium-security/memory-safety/>
+[^ml-kem]: NIST, FIPS 203, "Module-Lattice-Based Key-Encapsulation Mechanism Standard", 13 August 2024, checked 2026-11-13: <https://csrc.nist.gov/pubs/fips/203/final>

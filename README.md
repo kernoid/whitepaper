@@ -5,10 +5,10 @@ A [falkOSS](https://falkoss.org) project.
 
 | File | Content | Status |
 |---|---|---|
-| [whitepaper.md](whitepaper.md) | the whitepaper – the only source | v0.2 in review: all chapters drafted, OPEN points remain |
+| [whitepaper.md](whitepaper.md) | the whitepaper – the only source | v0.3 in review: brought up to kernoid 0.6, OPEN points remain |
 
 > **v0.1 is an unrevised import** of an earlier draft under a different name. Statements marked **OPEN** are not
-> verified and must not be quoted. v0.2 revises positioning, landscape and sources.
+> verified and must not be quoted. v0.2 revised positioning, landscape and sources; v0.3 brings the text up to kernoid 0.6.
 
 ## Building
 
