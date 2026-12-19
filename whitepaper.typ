@@ -8,7 +8,7 @@
   date: "November 2026",
   status: "Draft",
   stand: "2026-12-20",
-  rev: "de6bf40",
+  rev: "4ad6aad",
 )
 
 = Executive Summary
@@ -559,7 +559,7 @@ and funds its development. kernoid keeps its own identity; falkOSS appears as it
 
 The technical direction lies with the project. A small group of maintainers decides; larger changes -- to the
 protocol, the data model or the licences -- are first published as a proposal and discussed in the open: a KPR,
-#emph[Kerna Protokola Regularo] (Esperanto for \"the core\'s set of protocol rules\"), numbered like KPR-0012, so that it is
+#emph[Kerna Protokola Regularo] (Esperanto for \"the core\'s set of protocol rules\"), numbered like KPR 0012, so that it is
 never mistaken for an IETF RFC.
 Whoever contributes well over time can become a maintainer.
 
@@ -664,22 +664,22 @@ Pre-releases are for testing, not for production data.
   `THREAD`)
 - running in separate roles across several instances, with the Kubernetes operator
 - #strong[end-to-end encryption] with OpenPGP -- mail, vaults (encrypted folders), calendars and address books -- in the
-  web app and the terminal app (KPR-0006)
+  web app and the terminal app (KPR 0006)
 - #strong[virus scanning] of incoming mail and uploaded files, and #strong[Jitsi] -- video meetings with kernoid\'s login -- as the
   first modules
 - what testing 0.1 turns up
 
 Push notifications without any provider\'s account -- Web Push for the web app, UnifiedPush for Android -- follow in 0.x
-(KPR-0007).
+(KPR 0007).
 
 == 0.3 to 0.6
 <03-to-06>
 - #strong[0.3] -- files in the system: folders of a computer kept in step with kernoid, the stores in Android\'s Files app
   and in Windows Explorer; in Finder and the iPhone\'s Files app once the app is signed
-- #strong[0.5] -- a suite of building blocks (KPR-0008): each installation runs only the services it wants, down to
+- #strong[0.5] -- a suite of building blocks (KPR 0008): each installation runs only the services it wants, down to
   identity alone or a relay alone; other programs log in with kernoid or build its identity into their own server
-  (KPR-0009); the foundation of end-to-end encrypted spaces and a relay (KPR-0010, 0012), with vaults on spaces in the
-  web app, the terminal app and the app; the parts apps use as one kit under MIT (KPR-0011)
+  (KPR 0009); the foundation of end-to-end encrypted spaces and a relay (KPR 0010, 0012), with vaults on spaces in the
+  web app, the terminal app and the app; the parts apps use as one kit under MIT (KPR 0011)
 - #strong[0.6] -- kernoid\'s own code throughout: everything taken over from Stalwart, and the libraries for calendars and
   contacts, mail, Sieve, passkeys, SAML signatures, LDAP, ACME and object storage, replaced by code written from the
   RFCs and specifications -- no OpenSSL any more; the server\'s crates on crates.io
