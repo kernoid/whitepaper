@@ -1,13 +1,13 @@
 ---
 title: "kernoid: One Sovereign Core for Email, Identity and Storage"
-version: "v0.3 (draft)"
-date: "November 2026"
+version: "v0.4 (draft)"
+date: "December 2026"
 status: Draft
 ---
 
 > [!NOTE]
-> v0.3 in review: brought up to kernoid 0.6 (2026-11-21) – kernoid's own code throughout, the roadmap up to 0.6, the
-> licences of the web app and the app kit. All chapters are drafted (2026-10-22); every chapter still has OPEN points
+> v0.4 in review: brought up to kernoid 0.10 – building blocks for programs, spaces without a server, tasks, service
+> accounts, digital credentials, the roadmap up to 0.10. v0.3 was kernoid 0.6 (2026-11-21). All chapters are drafted (2026-10-22); every chapter still has OPEN points
 > – see the section "Open points" at the end. The v0.1 text is kept outside the repository (working folder `drafts/`).
 
 # Executive Summary
@@ -318,8 +318,8 @@ kernoid is built around a few objects that every part of the system shares:
 - A **shared mailbox** has an address but no person behind it (info@, support@); rights decide who works with it.
 - A **drive** holds folders that belong to the tenant, not to a person; accounts and groups get rights to them.
 - A **resource** – a room, a device – has an address and a calendar and can be booked **[OPEN: not built yet]**.
-- A **service account** belongs to a machine or an application and uses keys instead of a login **[OPEN: not built
-  yet]**.
+- A **service account** belongs to a machine or an application and logs in with a secret of its own instead of a
+  person's password; a role says what it may administer.
 - **Roles** say what an account or a group may do – one rights model for mailboxes, calendars, folders and
   administration.
 - **Applications** are the other services of a tenant that log in through kernoid over OpenID Connect or SAML.
@@ -333,7 +333,7 @@ longer log in, receive mail or open files – in one step.
 |---|---|---|
 | Identity and auth | accounts, groups, roles, login, MFA and passkeys, single sign-on for other applications | OpenID Connect, OAuth 2.0, SAML 2.0, SCIM 2.0, LDAP |
 | Mail | receiving, filtering, storing and sending mail | SMTP, IMAP, JMAP |
-| Collaboration | calendars, contacts, sharing | CalDAV, CardDAV, JMAP |
+| Collaboration | calendars, tasks, contacts, sharing | CalDAV, CardDAV, JMAP |
 | Storage and sync | files, folders, versions, sharing, sync with the apps | JMAP for files, WebDAV |
 | Administration | one interface and one API for all of the above | REST (described with OpenAPI) and GraphQL, over HTTPS with JSON |
 
@@ -621,7 +621,8 @@ stable.
 > falkOSS itself. Files, calendars and contacts came forward into 0.1; virus scanning and Jitsi come with
 > 0.2. Earlier: decided 2026-10-23, the modules come in the order below. Changed 2026-10-30: the app for desktop and
 > mobile is built now and comes with 1.0; 1.0 comes once falkOSS is incorporated and holds the app stores' developer
-> accounts – no longer "summer 2027". Updated 2026-11-21: 0.2 to 0.6 released.
+> accounts – no longer "summer 2027". Updated 2026-12-22: 0.7 to 0.9 released, 0.10 in
+> preparation.
 
 The order is fixed; the timing is an aim, not a promise – with fewer people or less money, it moves.
 
@@ -632,6 +633,10 @@ The order is fixed; the timing is an aim, not a promise – with fewer people or
 | | 0.3 (released 2026-11-04) | files in the system: folders of a computer kept in step, the stores in the system's file managers |
 | | 0.5 (released 2026-11-20) | a suite of building blocks: an installation runs only the services it wants; other programs log in with kernoid or build its identity in; end-to-end encrypted vaults on spaces with a relay |
 | | 0.6 (released 2026-11-21) | kernoid's own code throughout, written from the RFCs; the server's building blocks on crates.io |
+| | 0.7 (released 2026-11-26) | encrypted streams hardened after a review; programs embed the app kit; a server as a node of a space |
+| | 0.8 (released 2026-12-16) | spaces work offline and are founded without a relay; signed events and checkpoints; Nix and NixOS |
+| | 0.9 (released 2026-12-20) | building blocks for programs: evidence, access, search, jobs, notifications, privacy; service accounts; digital credentials |
+| | 0.10 (in preparation) | tasks over JMAP; SDKs for TypeScript and Flutter; an administration API complete enough for OpenTofu; folders kept in step without any server |
 | | further 0.x | WOPI, external key management, DNS automation, moving over; actions and hooks; the app for desktop and mobile; external security audit |
 | Stable | 1.0, once falkOSS is incorporated and holds the app stores' developer accounts | ready for production, with the app for desktop and mobile; falkOSS runs its own email, logins and files on it |
 
@@ -666,19 +671,30 @@ Pre-releases are for testing, not for production data.
 - what testing 0.1 turns up
 
 Push notifications without any provider's account – Web Push for the web app, UnifiedPush for Android – follow in 0.x
-(KPR 0007).
+(KPR 0019).
 
-## 0.3 to 0.6
+## 0.3 to 0.10
 
 - **0.3** – files in the system: folders of a computer kept in step with kernoid, the stores in Android's Files app
   and in Windows Explorer; in Finder and the iPhone's Files app once the app is signed
 - **0.5** – a suite of building blocks (KPR 0008): each installation runs only the services it wants, down to
   identity alone or a relay alone; other programs log in with kernoid or build its identity into their own server
-  (KPR 0009); the foundation of end-to-end encrypted spaces and a relay (KPR 0010, 0012), with vaults on spaces in the
-  web app, the terminal app and the app; the parts apps use as one kit under MIT (KPR 0011)
+  (KPR 0008); the foundation of end-to-end encrypted spaces and a relay (KPR 0012), with vaults on spaces in the
+  web app, the terminal app and the app; the parts apps use as one kit under MIT (KPR 0008)
 - **0.6** – kernoid's own code throughout: everything taken over from Stalwart, and the libraries for calendars and
   contacts, mail, Sieve, passkeys, SAML signatures, LDAP, ACME and object storage, replaced by code written from the
   RFCs and specifications – no OpenSSL any more; the server's crates on crates.io
+- **0.7** – the encrypted streams of spaces (KPR 0012) hardened after an internal review – not the external audit,
+  which is still to come –; kernoid's app kit inside other programs; a server as one more node of a space
+- **0.8** – spaces work offline: written locally, sent once the relay is reached; signed events, checkpoints and heads
+  (KPR 0013); a trash for drives; Web Push; packages for Nix and a NixOS module
+- **0.9** – building blocks any program can take (KPR 0008): evidence and time stamps, access by relationships, search on
+  the device, jobs and runners, notifications, privacy and retention; service accounts; digital credentials for
+  identity wallets (KPR 0022)
+- **0.10** (in preparation) – for the first who run their own backend and connect their own software: tasks over JMAP
+  (KPR 0004), SDKs for TypeScript and Flutter, webhooks, a complete administration API with a provider for OpenTofu;
+  the building blocks on PostgreSQL and SQLite alike (KPR 0025); folders kept in step directly between devices, without
+  any server (KPR 0012)
 
 ## Until stable
 
