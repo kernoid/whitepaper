@@ -621,8 +621,8 @@ stable.
 > falkOSS itself. Files, calendars and contacts came forward into 0.1; virus scanning and Jitsi come with
 > 0.2. Earlier: decided 2026-10-23, the modules come in the order below. Changed 2026-10-30: the app for desktop and
 > mobile is built now and comes with 1.0; 1.0 comes once falkOSS is incorporated and holds the app stores' developer
-> accounts – no longer "summer 2027". Updated 2026-12-22: 0.7 to 0.9 released, 0.10 in
-> preparation.
+> accounts – no longer "summer 2027". Updated 2026-12-23: 0.7 to 0.10
+> released.
 
 The order is fixed; the timing is an aim, not a promise – with fewer people or less money, it moves.
 
@@ -636,7 +636,7 @@ The order is fixed; the timing is an aim, not a promise – with fewer people or
 | | 0.7 (released 2026-11-26) | encrypted streams hardened after a review; programs embed the app kit; a server as a node of a space |
 | | 0.8 (released 2026-12-16) | spaces work offline and are founded without a relay; signed events and checkpoints; Nix and NixOS |
 | | 0.9 (released 2026-12-20) | building blocks for programs: evidence, access, search, jobs, notifications, privacy; service accounts; digital credentials |
-| | 0.10 (in preparation) | tasks over JMAP; SDKs for TypeScript and Flutter; an administration API complete enough for OpenTofu; folders kept in step without any server |
+| | 0.10 (released 2026-12-23) | tasks over JMAP; SDKs for TypeScript and Flutter; an administration API complete enough for OpenTofu; folders kept in step without any server |
 | | further 0.x | WOPI, external key management, DNS automation, moving over; actions and hooks; the app for desktop and mobile; external security audit |
 | Stable | 1.0, once falkOSS is incorporated and holds the app stores' developer accounts | ready for production, with the app for desktop and mobile; falkOSS runs its own email, logins and files on it |
 
@@ -691,7 +691,7 @@ Push notifications without any provider's account – Web Push for the web app, 
 - **0.9** – building blocks any program can take (KPR 0008): evidence and time stamps, access by relationships, search on
   the device, jobs and runners, notifications, privacy and retention; service accounts; digital credentials for
   identity wallets (KPR 0022)
-- **0.10** (in preparation) – for the first who run their own backend and connect their own software: tasks over JMAP
+- **0.10** – for the first who run their own backend and connect their own software: tasks over JMAP
   (KPR 0004), SDKs for TypeScript and Flutter, webhooks, a complete administration API with a provider for OpenTofu;
   the building blocks on PostgreSQL and SQLite alike (KPR 0025); folders kept in step directly between devices, without
   any server (KPR 0012)
