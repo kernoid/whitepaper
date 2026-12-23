@@ -7,8 +7,8 @@
   version: "v0.4 (draft)",
   date: "December 2026",
   status: "Draft",
-  stand: "2026-12-22",
-  rev: "7dc1ff1",
+  stand: "2026-12-23",
+  rev: "d2e8c30",
 )
 
 = Executive Summary
@@ -636,7 +636,7 @@ The order is fixed; the timing is an aim, not a promise -- with fewer people or 
     [], [0.7 (released 2026-11-26)], [encrypted streams hardened after a review; programs embed the app kit; a server as a node of a space],
     [], [0.8 (released 2026-12-16)], [spaces work offline and are founded without a relay; signed events and checkpoints; Nix and NixOS],
     [], [0.9 (released 2026-12-20)], [building blocks for programs: evidence, access, search, jobs, notifications, privacy; service accounts; digital credentials],
-    [], [0.10 (in preparation)], [tasks over JMAP; SDKs for TypeScript and Flutter; an administration API complete enough for OpenTofu; folders kept in step without any server],
+    [], [0.10 (released 2026-12-23)], [tasks over JMAP; SDKs for TypeScript and Flutter; an administration API complete enough for OpenTofu; folders kept in step without any server],
     [], [further 0.x], [WOPI, external key management, DNS automation, moving over; actions and hooks; the app for desktop and mobile; external security audit],
     [Stable], [1.0, once falkOSS is incorporated and holds the app stores\' developer accounts], [ready for production, with the app for desktop and mobile; falkOSS runs its own email, logins and files on it],
   )]
@@ -694,7 +694,7 @@ Push notifications without any provider\'s account -- Web Push for the web app, 
 - #strong[0.9] -- building blocks any program can take (KPR 0008): evidence and time stamps, access by relationships, search on
   the device, jobs and runners, notifications, privacy and retention; service accounts; digital credentials for
   identity wallets (KPR 0022)
-- #strong[0.10] (in preparation) -- for the first who run their own backend and connect their own software: tasks over JMAP
+- #strong[0.10] -- for the first who run their own backend and connect their own software: tasks over JMAP
   (KPR 0004), SDKs for TypeScript and Flutter, webhooks, a complete administration API with a provider for OpenTofu;
   the building blocks on PostgreSQL and SQLite alike (KPR 0025); folders kept in step directly between devices, without
   any server (KPR 0012)
