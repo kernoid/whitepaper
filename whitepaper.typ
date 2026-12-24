@@ -8,7 +8,7 @@
   date: "December 2026",
   status: "Draft",
   stand: "2026-12-24",
-  rev: "fc8bb6a",
+  rev: "b38ea85",
 )
 
 = Executive Summary
@@ -33,7 +33,7 @@ an email and collaboration server with an identity provider and storage -- as on
   sign-on and the owner of files; nothing has to be synchronised;
 - #strong[one administration] -- users, groups, domains and policies are managed in one place;
 - #strong[one operation] -- one application to deploy, update and monitor, built for containers and Kubernetes, with
-  PostgreSQL for data and S3-compatible object storage for messages and files.
+  PostgreSQL for data, and S3-compatible object storage -- or a folder on a single machine -- for messages and files.
 
 #strong[Learned from proven free software, written as its own.] kernoid did not start from zero. It started from two
 mature projects under the GNU AGPL-3.0: #strong[Stalwart];, a mail and collaboration server written in Rust (SMTP, IMAP,
@@ -197,7 +197,7 @@ kernoid is #strong[one application] for an organisation\'s core services:
     [Storage], [files with sync, sharing and versions -- kernoid\'s own storage, with first-party apps (see below)],
     [Identity], [accounts, groups, roles; OpenID Connect, OAuth 2.0, SAML 2.0, SCIM 2.0, LDAP; MFA and passkeys],
     [Administration], [one interface and one API for all of the above, multi-tenancy],
-    [Operation], [self-hosted on Docker or Kubernetes; needs only PostgreSQL and S3-compatible object storage],
+    [Operation], [self-hosted on Docker or Kubernetes; needs only PostgreSQL, and S3-compatible object storage or a folder],
   )]
   , kind: table
   )
@@ -363,12 +363,13 @@ Integrations).
 
 == Data
 <data>
-kernoid needs #strong[PostgreSQL] and #strong[S3-compatible object storage] -- nothing else:
+kernoid needs #strong[PostgreSQL];, and #strong[S3-compatible object storage] -- or, on a single machine, a folder -- for the content
+of mail and files; nothing else:
 
 - #strong[Identity and administration] are stored as events, following Zitadel, which is built on the event-sourcing
   pattern and gets its audit trail from it#footnote[Zitadel documentation, \"Event store\", checked 2026-10-22: #link("https://zitadel.com/docs/concepts/eventstore/overview");];. Every change to an account, a role or a policy is an
   event; the current state is derived from them. The audit log is not an extra feature, it is the data.
-- #strong[Mail, calendars and contacts:] structure and metadata in PostgreSQL, message bodies and attachments in object
+- #strong[Mail, calendars, tasks and contacts:] structure and metadata in PostgreSQL, message bodies and attachments in object
   storage.
 - #strong[Files:] folders, versions and rights in PostgreSQL, content in object storage.
 - #strong[Search and coordination] between instances run on PostgreSQL as well; an external search index can be added

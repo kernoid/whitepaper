@@ -8,7 +8,8 @@ A [falkOSS](https://falkoss.org) project.
 | [whitepaper.md](whitepaper.md) | the whitepaper – the only source | v0.4 in review: brought up to kernoid 0.10, OPEN points remain |
 
 > **v0.1 is an unrevised import** of an earlier draft under a different name. Statements marked **OPEN** are not
-> verified and must not be quoted. v0.2 revised positioning, landscape and sources; v0.3 brings the text up to kernoid 0.6.
+> verified and must not be quoted. v0.2 revised positioning, landscape and sources; v0.3 brought the text
+> up to kernoid 0.6, v0.4 to 0.10.
 
 ## Building
 

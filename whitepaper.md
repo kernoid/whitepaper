@@ -32,7 +32,7 @@ an email and collaboration server with an identity provider and storage – as o
   sign-on and the owner of files; nothing has to be synchronised;
 - **one administration** – users, groups, domains and policies are managed in one place;
 - **one operation** – one application to deploy, update and monitor, built for containers and Kubernetes, with
-  PostgreSQL for data and S3-compatible object storage for messages and files.
+  PostgreSQL for data, and S3-compatible object storage – or a folder on a single machine – for messages and files.
 
 **Learned from proven free software, written as its own.** kernoid did not start from zero. It started from two
 mature projects under the GNU AGPL-3.0: **Stalwart**, a mail and collaboration server written in Rust (SMTP, IMAP,
@@ -203,7 +203,7 @@ kernoid is **one application** for an organisation's core services:
 | Storage | files with sync, sharing and versions – kernoid's own storage, with first-party apps (see below) |
 | Identity | accounts, groups, roles; OpenID Connect, OAuth 2.0, SAML 2.0, SCIM 2.0, LDAP; MFA and passkeys |
 | Administration | one interface and one API for all of the above, multi-tenancy |
-| Operation | self-hosted on Docker or Kubernetes; needs only PostgreSQL and S3-compatible object storage |
+| Operation | self-hosted on Docker or Kubernetes; needs only PostgreSQL, and S3-compatible object storage or a folder |
 
 Mailbox, login and file owner are **one object** – an account that is whichever of them it needs to be. That is the
 difference to running a mail server and an identity provider side by side and connecting them.
@@ -364,12 +364,13 @@ Integrations).
 
 ## Data
 
-kernoid needs **PostgreSQL** and **S3-compatible object storage** – nothing else:
+kernoid needs **PostgreSQL**, and **S3-compatible object storage** – or, on a single machine, a folder – for the content
+of mail and files; nothing else:
 
 - **Identity and administration** are stored as events, following Zitadel, which is built on the event-sourcing
   pattern and gets its audit trail from it[^zitadel-events]. Every change to an account, a role or a policy is an
   event; the current state is derived from them. The audit log is not an extra feature, it is the data.
-- **Mail, calendars and contacts:** structure and metadata in PostgreSQL, message bodies and attachments in object
+- **Mail, calendars, tasks and contacts:** structure and metadata in PostgreSQL, message bodies and attachments in object
   storage.
 - **Files:** folders, versions and rights in PostgreSQL, content in object storage.
 - **Search and coordination** between instances run on PostgreSQL as well; an external search index can be added
