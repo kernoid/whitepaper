@@ -537,7 +537,7 @@ kernoid over the network, written in any language, maintained by anyone:
   can change its data model without breaking them.
 
 An integration shares no code with kernoid, only the network interface **[OPEN: confirm what this means for the
-licences of integrations before publication]**. Actions and hooks follow before 1.0 (see Roadmap).
+licences of integrations before publication]**. Actions exist since 0.10, as webhooks; hooks and manifests follow before 1.0 (see Roadmap).
 
 ## What an integration means
 
@@ -621,7 +621,7 @@ stable.
 > falkOSS itself. Files, calendars and contacts came forward into 0.1; virus scanning and Jitsi come with
 > 0.2. Earlier: decided 2026-10-23, the modules come in the order below. Changed 2026-10-30: the app for desktop and
 > mobile is built now and comes with 1.0; 1.0 comes once falkOSS is incorporated and holds the app stores' developer
-> accounts – no longer "summer 2027". Updated 2026-12-23: 0.7 to 0.10
+> accounts – no longer "summer 2027". Updated 2026-12-24: 0.7 to 0.10
 > released.
 
 The order is fixed; the timing is an aim, not a promise – with fewer people or less money, it moves.
@@ -636,8 +636,8 @@ The order is fixed; the timing is an aim, not a promise – with fewer people or
 | | 0.7 (released 2026-11-26) | encrypted streams hardened after a review; programs embed the app kit; a server as a node of a space |
 | | 0.8 (released 2026-12-16) | spaces work offline and are founded without a relay; signed events and checkpoints; Nix and NixOS |
 | | 0.9 (released 2026-12-20) | building blocks for programs: evidence, access, search, jobs, notifications, privacy; service accounts; digital credentials |
-| | 0.10 (released 2026-12-23) | tasks over JMAP; SDKs for TypeScript and Flutter; an administration API complete enough for OpenTofu; folders kept in step without any server |
-| | further 0.x | WOPI, external key management, DNS automation, moving over; actions and hooks; the app for desktop and mobile; external security audit |
+| | 0.10 (released 2026-12-24) | tasks over JMAP; SDKs for TypeScript and Flutter; webhooks; a complete administration API; folders kept in step without any server |
+| | further 0.x | WOPI, external key management, DNS automation, moving over; hooks for other systems; a provider for OpenTofu; the app for desktop and mobile; external security audit |
 | Stable | 1.0, once falkOSS is incorporated and holds the app stores' developer accounts | ready for production, with the app for desktop and mobile; falkOSS runs its own email, logins and files on it |
 
 Throughout the pre-release phase, kernoid's own apps are the **web app** and the **terminal app**; they are made as
@@ -692,7 +692,7 @@ Push notifications without any provider's account – Web Push for the web app, 
   the device, jobs and runners, notifications, privacy and retention; service accounts; digital credentials for
   identity wallets (KPR 0022)
 - **0.10** – for the first who run their own backend and connect their own software: tasks over JMAP
-  (KPR 0004), SDKs for TypeScript and Flutter, webhooks, a complete administration API with a provider for OpenTofu;
+  (KPR 0004), SDKs for TypeScript and Flutter, webhooks, a complete administration API;
   the building blocks on PostgreSQL and SQLite alike (KPR 0025); folders kept in step directly between devices, without
   any server (KPR 0012)
 
@@ -709,7 +709,8 @@ The further modules come in this order (see Modules):
 Alongside:
 
 - the app for desktop and mobile, with end-to-end encryption from its first version (see Apps and protocol)
-- actions and hooks for integrations (see Integrations)
+- hooks that let other systems take part in a decision, and manifests for integrations (see Integrations)
+- a provider for OpenTofu on the administration API
 - stable data formats and a documented upgrade path between versions
 - documentation for operators, including moving over from other systems
 - external security audit, results published
