@@ -8,7 +8,7 @@
   date: none,
   status: "Draft",
   stand: "2026-12-30",
-  rev: "2b19353",
+  rev: "dce3d6f",
 )
 
 #emph[This paper says why kernoid exists and what it wants to become. What it can do today is in the #link("https://github.com/kernoid/kernoid")[main
@@ -350,6 +350,10 @@ different name: a core that belongs to somebody else. The question from the firs
 good answer only if nobody can take the software away again. That is what a free licence means. Anyone may run kernoid,
 study it, change it and pass it on, today and when its makers no longer exist.
 
+There is a second reason. kernoid wants to answer, in one place, questions that everyone faces. That only makes sense
+if everyone may use the answer. What has been solved once should stay solved, for the next school as well as for the
+next program.
+
 For the server the licence is the AGPL-3.0-or-later. Whoever changes kernoid and offers it to others as a service has to
 share the changes, so that nobody can turn the common core into a closed one. The building blocks for apps and other
 programs are under the MIT licence: anyone may use them, for any program. The specifications are open too, so that
@@ -365,14 +369,14 @@ developing what somebody needs, which then belongs to everyone.
 #strong[There is no telemetry.] A system that knows an organisation\'s letters and logins has nothing to report to anyone. And
 because the source is open, one does not have to believe this sentence. One can check it.
 
-kernoid is published by #link("https://falkoss.org")[falkOSS];, which works for the common good and measures itself against its
-#link("https://github.com/falkoss/manifesto")[manifesto];: free, self-determined, private, not for sale. falkOSS looks after the
-name. The core belongs to those who use it.
-
 There is public interest in this as well. In June 2026 the European Commission proposed a law on cloud and AI that is
 meant, among other things, to reduce dependencies on critical technologies and to give public buyers a common framework
 \[34\]. Whatever becomes of it, a rule can only ask for independence. Somebody has to build what one can be independent
 with.
+
+kernoid is published by #link("https://falkoss.org")[falkOSS];, which is being founded to work for the common good and
+measures itself against its #link("https://github.com/falkoss/manifesto")[manifesto];: free, self-determined, private, not for
+sale. falkOSS looks after the name. The core belongs to those who use it.
 
 == 8. The name
 <8-the-name>
