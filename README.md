@@ -8,7 +8,7 @@ the [main repository](https://github.com/kernoid/kernoid).
 
 | File | Content | Status |
 |---|---|---|
-| [whitepaper.md](whitepaper.md) | the whitepaper – the only source | v0.5, draft |
+| [whitepaper.md](whitepaper.md) | the whitepaper – the only source | v0.6, draft |
 
 Statements marked **OPEN** are not verified and must not be quoted.
 
