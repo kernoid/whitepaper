@@ -1,7 +1,7 @@
 ---
 title: kernoid
 subtitle: One core for mail, identity and files – and everything built on it
-version: 0.5
+version: 0.6
 status: Draft
 ---
 
@@ -382,19 +382,15 @@ sale. falkOSS looks after the name. The core belongs to those who use it.
 ## 8. The name
 
 ```
-Kern    German      → core
-kerno   Esperanto   → core
-kerno + id          → kernoid
-kern0id, 0 as o     → kerno.id
-kern0id, without 0  → kern.id
-kernoid, OIDC       → OpenID Connect
+KERNo + ID → kernoid
 ```
 
-*Kern* is German for core, and *kerno* is Esperanto for core. Both are in the wordmark `kern0id`: read the 0 as
-an o and it says **kerno.id**, leave it out and it says **kern.id** – the core, with identity; the dot in the 0 is
-the dot of the domain. kernoid joins the two: *kerno* and *id*. The *oid* also winks at OpenID Connect (OIDC), the
-protocol kernoid logs people in with, and, as an aside, at mathematics: the kernel of a map, and *-oid* as in monoid –
-kernel and monoid make kernoid.
+*Kern* is German for core, and *kerno* is Esperanto for it [35]. The *id* stands for identity, for the one person
+around whom everything else is arranged. In the wordmark `kern0id` one can read both, *kerno* and *kern*, each
+followed by *id*. And whoever knows OpenID Connect, the protocol by which kernoid logs people in, will find its *oid*
+at the end of the name.
+
+It says what kernoid wants to be: not the whole fruit, but the core from which something can grow.
 
 ## Sources
 
@@ -494,6 +490,8 @@ Ink & Switch, April 2019. <https://www.inkandswitch.com/essay/local-first/>
 
 [34] European Parliament, Legislative Observatory, procedure 2026/0138(COD), *Cloud and AI Development Act*, summary of
 the proposal of 3 June 2026. <https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1903654>
+
+[35] Reta Vortaro, *kern/o*. <https://www.reta-vortaro.de/revo/art/kern.html>
 
 ---
 

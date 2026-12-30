@@ -4,11 +4,11 @@
 #show: kernoid.with(
   title: "kernoid",
   subtitle: [One core for mail, identity and files -- and everything built on it],
-  version: "0.5",
+  version: "0.6",
   date: none,
   status: "Draft",
   stand: "2026-12-30",
-  rev: "dce3d6f",
+  rev: "692f56c",
 )
 
 #emph[This paper says why kernoid exists and what it wants to become. What it can do today is in the #link("https://github.com/kernoid/kernoid")[main
@@ -381,19 +381,15 @@ sale. falkOSS looks after the name. The core belongs to those who use it.
 == 8. The name
 <8-the-name>
 ```
-Kern    German      → core
-kerno   Esperanto   → core
-kerno + id          → kernoid
-kern0id, 0 as o     → kerno.id
-kern0id, without 0  → kern.id
-kernoid, OIDC       → OpenID Connect
+KERNo + ID → kernoid
 ```
 
-#emph[Kern] is German for core, and #emph[kerno] is Esperanto for core. Both are in the wordmark `kern0id`: read the 0 as
-an o and it says #strong[kerno.id];, leave it out and it says #strong[kern.id] -- the core, with identity; the dot in the 0 is
-the dot of the domain. kernoid joins the two: #emph[kerno] and #emph[id];. The #emph[oid] also winks at OpenID Connect (OIDC), the
-protocol kernoid logs people in with, and, as an aside, at mathematics: the kernel of a map, and #emph[-oid] as in monoid --
-kernel and monoid make kernoid.
+#emph[Kern] is German for core, and #emph[kerno] is Esperanto for it \[35\]. The #emph[id] stands for identity, for the one person
+around whom everything else is arranged. In the wordmark `kern0id` one can read both, #emph[kerno] and #emph[kern];, each
+followed by #emph[id];. And whoever knows OpenID Connect, the protocol by which kernoid logs people in, will find its #emph[oid]
+at the end of the name.
+
+It says what kernoid wants to be: not the whole fruit, but the core from which something can grow.
 
 == Sources
 <sources>
@@ -493,3 +489,5 @@ Ink & Switch, April 2019. #link("https://www.inkandswitch.com/essay/local-first/
 
 \[34\] European Parliament, Legislative Observatory, procedure 2026/0138(COD), #emph[Cloud and AI Development Act];, summary of
 the proposal of 3 June 2026. #link("https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1903654")
+
+\[35\] Reta Vortaro, #emph[kern/o];. #link("https://www.reta-vortaro.de/revo/art/kern.html")
