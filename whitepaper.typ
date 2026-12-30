@@ -8,7 +8,7 @@
   date: none,
   status: "Draft",
   stand: "2026-12-30",
-  rev: "768a858",
+  rev: "d59d7b3",
 )
 
 #emph[This paper says why kernoid exists and what it wants to become. What it can do today is in the #link("https://github.com/kernoid/kernoid")[main
@@ -42,13 +42,10 @@ Microsoft email account after the United States had sanctioned the court. Micros
 services to the court itself, and did not want to comment on the exact circumstances \[3\]. Whatever happened in
 detail: an organisation that does not run its core does not decide alone who keeps access to it.
 
-Whether such services may be used at all has kept courts and authorities busy for more than ten years. The Court of
-Justice of the European Union struck down the first two agreements on sending personal data to the United States, in
-2015 and in 2020; the third held in the first instance in September 2025, and an appeal was lodged \[4\]. In March 2024
-the European Data Protection Supervisor found that the European Commission itself had broken data protection rules in
-its use of Microsoft 365. It took until July 2025, with new measures by the Commission and by Microsoft, for the
-infringements to count as remedied \[5\]. If the Commission needs sixteen months for that, a town hall or a school has
-little chance of judging it alone.
+Whether such services may be used at all has kept courts and authorities busy for more than ten years. Two agreements
+on sending personal data to the United States have been struck down, and the third is being contested \[4\]. Even the
+European Commission was found in 2024 to have broken data protection rules in its use of Microsoft 365, and it took
+until July 2025 to put that right \[5\]. A town hall or a school has little chance of judging this alone.
 
 === When one provider stops, everyone stops
 <when-one-provider-stops-everyone-stops>
@@ -75,6 +72,13 @@ per cent \[10\].
 And new layers are being built on top. An assistant that is to summarise the week, prepare a meeting or answer a
 customer is only as useful as the mail, the calendars and the files it may read. With every such layer the core becomes
 more valuable, and the question of who runs it more important.
+
+=== Everyone faces the same questions
+<everyone-faces-the-same-questions>
+It is not only a matter for large organisations. A family that wants its mailbox and its photos under its own name, a
+school, a workshop with thirty people: they all need the same few things, and they all face the same questions. Who
+gets an address? Who may see what? Where is the backup? What happens when somebody leaves? Each of them answers these
+anew, or leaves the answer to one of the large providers.
 
 === Leaving is work
 <leaving-is-work>
