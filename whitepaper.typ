@@ -3,7 +3,7 @@
 #let horizontalrule = line(length: 100%, stroke: 0.5pt + rgb("#C9D1D9"))
 #show: kernoid.with(
   title: "kernoid",
-  subtitle: "One core for mail, identity and files -- and everything built on it",
+  subtitle: [One core for mail, identity and files -- and everything built on it],
   version: "0.5",
   date: none,
   status: "Draft",

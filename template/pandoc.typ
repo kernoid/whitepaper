@@ -3,7 +3,7 @@
 #let horizontalrule = line(length: 100%, stroke: 0.5pt + rgb("#C9D1D9"))
 #show: kernoid.with(
   title: $if(title)$"$title$"$else$none$endif$,
-  subtitle: $if(subtitle)$"$subtitle$"$else$none$endif$,
+  subtitle: $if(subtitle)$[$subtitle$]$else$none$endif$,
   version: $if(version)$"$version$"$else$none$endif$,
   date: $if(date)$"$date$"$else$none$endif$,
   status: "$if(status)$$status$$else$Draft$endif$",
