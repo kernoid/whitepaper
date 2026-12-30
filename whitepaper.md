@@ -390,7 +390,12 @@ around whom everything else is arranged. In the wordmark `kern0id` one can read 
 followed by *id*. And whoever knows OpenID Connect, the protocol by which kernoid logs people in, will find its *oid*
 at the end of the name.
 
-It says what kernoid wants to be: not the whole fruit, but the core from which something can grow.
+The 0 is not there by chance either. In mathematics, the kernel of a linear map is everything that the map sends to
+zero. If that is 0 alone, the map is injective: what was different before is different afterwards, and no two things
+become one. That is not a bad motto for a system that has to tell people apart. And *kernoid* is spoken like *monoid*,
+another word from algebra.
+
+The name says what kernoid wants to be: not the whole fruit, but the core from which something can grow.
 
 ## Sources
 
