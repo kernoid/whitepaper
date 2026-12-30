@@ -1,6 +1,6 @@
 # kernoid Whitepaper
 
-The whitepaper of **kernoid** – a sovereign, integrated core of email, identity and storage, built as free software.
+The whitepaper of **kernoid** – one core for mail, identity and files, and everything built on it; free software.
 A [falkOSS](https://falkoss.org) project.
 
 It says why kernoid exists and what it wants to become. What kernoid can do today, how it is built and what comes next is in
