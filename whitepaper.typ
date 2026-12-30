@@ -8,7 +8,7 @@
   date: none,
   status: "Draft",
   stand: "2026-12-30",
-  rev: "065f299",
+  rev: "201d04c",
 )
 
 #emph[This paper says why kernoid exists and what it wants to become. What it can do today is in the #link("https://github.com/kernoid/kernoid")[main
@@ -223,15 +223,17 @@ These are the principles by which kernoid is built:
 - #strong[The core, and only the core.] kernoid builds where being joined is the problem. Writing documents, video, chat: for
   these there is good free software, and it works well when it logs in through a common core. kernoid does not want to
   be an office suite.
-- #strong[Readable by as few as possible.] Content is encrypted before it is stored, so that whoever provides the storage
-  sees nothing. Where people want it, only they can read it, and the operator cannot either. This has a price: what a
-  server cannot read, it cannot search or show in other programs. That is why it is a choice, and one that is explained.
+- #strong[Readable by as few as possible.] Content is encrypted before it is handed to a storage provider, who then sees
+  only sealed data. Where people want it, only they can read it, and the operator cannot either. This has a price:
+  what a server cannot read, it cannot search or show in other programs. And it has a limit: whoever reads in the
+  browser trusts the program that the operator\'s server delivers; an app installed on the device does not have this
+  gap. That is why it is a choice, and one that is explained.
 - #strong[Every decision on record.] Who created an account, granted a right or changed a rule is not written into a log
   alongside. The record of changes #emph[is] the state. So it cannot be forgotten or left incomplete.
 - #strong[Help with the hard part.] kernoid should check by itself what mail needs in order to arrive, and say in plain words
   what is missing. It cannot create trust in a new address. It can make sure that nothing else stands in the way.
-- #strong[Made to be built on.] Every program with several users needs accounts, rights, encryption and synchronisation. That
-  should not have to be invented each time.
+- #strong[Made to be built on.] What kernoid needs for itself, other programs should be able to use. The next chapter is
+  about this.
 
 The idea did not come out of nowhere. Stalwart had shown that a mail server can be modern, and Zitadel how to think
 about identity for many organisations at once. kernoid began with parts of the one and still follows concepts of the
