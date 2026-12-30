@@ -8,7 +8,7 @@
   date: none,
   status: "Draft",
   stand: "2026-12-30",
-  rev: "d9e017f",
+  rev: "065f299",
 )
 
 #emph[This paper says why kernoid exists and what it wants to become. What it can do today is in the #link("https://github.com/kernoid/kernoid")[main
@@ -142,23 +142,32 @@ own directory; and with an identity provider connected over OpenID Connect alone
 in is rejected \[20\]. The cure is to let the identity provider push its accounts over, and that function is
 part of the paid edition, as are separate tenants with an identity system of their own \[21\].
 
+Of all these programs it is the closest to our idea: with its own accounts, it can also sign people in to other
+applications \[22\]. Whoever needs mail first and a login beside it is well served. We start from the other end, from
+the person and what they may do in every program, and mail is one part of that.
+
 #strong[Zitadel] and #strong[Keycloak] are identity providers: one login for many applications, with a second factor and the
 common standards. Zitadel was thought out for many organisations side by side and records every change as an event that
-stays \[22\]. Keycloak can be put in front of an existing directory \[23\]. Both do their job well. Mail is not
+stays \[23\]. Keycloak can be put in front of an existing directory \[24\]. Both do their job well. Mail is not
 that job: whoever runs them needs a mailbox from somewhere else. #strong[authentik];, a third one, keeps a number of functions
 for its enterprise edition, among them the synchronisation of people to Google Workspace and Microsoft Entra ID and the
-detailed audit log \[24\].
+detailed audit log \[25\].
 
 #strong[Nextcloud] is for many the first step out of the large clouds: files, calendars, contacts and much more, on a server
-of one\'s own. Its mail is a program for reading and writing. It works with existing mail servers \[25\], and one
+of one\'s own. Its mail is a program for reading and writing. It works with existing mail servers \[26\], and one
 of those has to be there.
 
+#strong[YunoHost] is made for friends, associations and small companies. It turns a computer into a server on which one
+installs mail, files and many other programs with little technical knowledge \[27\], and one login opens those that
+support it \[28\]. It makes the construction kit much easier to use. Inside, it remains one: each program has to be
+connected in its own way.
+
 #strong[openDesk] comes closest to a whole. It was put together for public administration and joins proven programs under one
-portal: Open-Xchange for mail and calendars, Nextcloud for files, Element for chat, Nubus for identity \[26\]. For
+portal: Open-Xchange for mail and calendars, Nextcloud for files, Element for chat, Nubus for identity \[29\]. For
 somebody who needs a complete workplace soon, it is a serious answer. How it holds together can be read in its
 description of the architecture. People are kept in a directory; a connector of its own carries them over to the mail
 program; the file service reads the groups twice a day, the wiki once a night, the project management every hour
-\[27\].
+\[30\].
 
 That is no carelessness. It is how separate systems are joined, and it follows from joining them:
 
@@ -178,7 +187,7 @@ own and takes up their evenings.
 There is one more hurdle. A mail server can be set up without a mistake, and its messages still land in the spam folder.
 The large mailbox providers set the rules. Since February 2024 Google has required every sender to prove their domain,
 to have correct entries in the address system of the internet and to encrypt the connection; whoever sends a lot must do
-more \[28\]. These are sensible rules against abuse. But they are many, they are spread over several places, and a
+more \[31\]. These are sensible rules against abuse. But they are many, they are spread over several places, and a
 new server\'s address has no history that anyone would trust. More than one attempt to leave ends here.
 
 == 4. The idea
@@ -226,7 +235,7 @@ These are the principles by which kernoid is built:
 
 The idea did not come out of nowhere. Stalwart had shown that a mail server can be modern, and Zitadel how to think
 about identity for many organisations at once. kernoid began with parts of the one and still follows concepts of the
-other. It has since been written anew from the public specifications, and says by name what it owes to both \[29\].
+other. It has since been written anew from the public specifications, and says by name what it owes to both \[32\].
 
 What speaks against one system? That a fault can affect more at once, and that nobody is as good at everything as five
 specialists are at five things. Both are true. The answer to the first is care: tests, review from outside, a system
@@ -265,7 +274,7 @@ Nobody should have to decide this for good on the first day. What begins alone o
 program remains the same.
 
 The thought behind it has a name. In 2019 four authors around the research group Ink & Switch called it #emph[local-first];: the
-data belongs on the devices of the people whose data it is, and working together must not cost them that ownership \[30\].
+data belongs on the devices of the people whose data it is, and working together must not cost them that ownership \[33\].
 We think that this should be the easy way for a programmer, and not the one for which one needs a doctorate in
 cryptography.
 
@@ -354,7 +363,7 @@ name. The core belongs to those who use it.
 
 There is public interest in this as well. In June 2026 the European Commission proposed a law on cloud and AI that is
 meant, among other things, to reduce dependencies on critical technologies and to give public buyers a common framework
-\[31\]. Whatever becomes of it, a rule can only ask for independence. Somebody has to build what one can be independent
+\[34\]. Whatever becomes of it, a rule can only ask for independence. Somebody has to build what one can be independent
 with.
 
 == 8. The name
@@ -443,25 +452,32 @@ Enhancing Technologies 2023(2), abstract. #link("https://arxiv.org/abs/2104.0946
 
 \[21\] Stalwart, Enterprise edition, features. #link("https://stalw.art/enterprise/")
 
-\[22\] Zitadel, README. #link("https://github.com/zitadel/zitadel")
+\[22\] Stalwart, documentation, OpenID Connect provider. #link("https://stalw.art/docs/auth/oauth/openid-connect/")
 
-\[23\] Keycloak, start page (single sign-on, user federation, standard protocols). #link("https://www.keycloak.org/")
+\[23\] Zitadel, README. #link("https://github.com/zitadel/zitadel")
 
-\[24\] authentik, documentation, enterprise features. #link("https://docs.goauthentik.io/enterprise/enterprise-features/")
+\[24\] Keycloak, start page (single sign-on, user federation, standard protocols). #link("https://www.keycloak.org/")
 
-\[25\] Nextcloud, Groupware. #link("https://nextcloud.com/groupware/")
+\[25\] authentik, documentation, enterprise features. #link("https://docs.goauthentik.io/enterprise/enterprise-features/")
 
-\[26\] openDesk, product page. #link("https://www.opendesk.eu/en/product")
+\[26\] Nextcloud, Groupware. #link("https://nextcloud.com/groupware/")
 
-\[27\] openDesk, documentation, architecture (LDAP group synchronization, provisioning).
+\[27\] YunoHost, start page. #link("https://yunohost.org/")
+
+\[28\] YunoHost, documentation, #emph[SSO/LDAP integration];.
+#link("https://doc.yunohost.org/en/dev/packaging/advanced/sso_ldap_integration")
+
+\[29\] openDesk, product page. #link("https://www.opendesk.eu/en/product")
+
+\[30\] openDesk, documentation, architecture (LDAP group synchronization, provisioning).
 #link("https://gitlab.opencode.de/bmi/opendesk/deployment/opendesk/-/blob/main/docs/architecture.md")
 
-\[28\] Google, #emph[Email sender guidelines];. #link("https://support.google.com/a/answer/81126")
+\[31\] Google, #emph[Email sender guidelines];. #link("https://support.google.com/a/answer/81126")
 
-\[29\] kernoid, credits. #link("https://github.com/kernoid/kernoid/blob/main/CREDITS.md")
+\[32\] kernoid, credits. #link("https://github.com/kernoid/kernoid/blob/main/CREDITS.md")
 
-\[30\] Kleppmann, Wiggins, van Hardenberg, McGranaghan, #emph[Local-first software: You own your data, in spite of the cloud];,
+\[33\] Kleppmann, Wiggins, van Hardenberg, McGranaghan, #emph[Local-first software: You own your data, in spite of the cloud];,
 Ink & Switch, April 2019. #link("https://www.inkandswitch.com/essay/local-first/")
 
-\[31\] European Parliament, Legislative Observatory, procedure 2026/0138(COD), #emph[Cloud and AI Development Act];, summary of
+\[34\] European Parliament, Legislative Observatory, procedure 2026/0138(COD), #emph[Cloud and AI Development Act];, summary of
 the proposal of 3 June 2026. #link("https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1903654")
