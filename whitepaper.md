@@ -213,7 +213,60 @@ that can run on several machines. The answer to the second is restraint, because
 would be the next thing one cannot get away from. And whoever already has a good mail server or identity provider should
 be able to use just the part they lack.
 
-## 5. The vision
+## 5. A foundation for other programs
+
+Take a club's bookkeeping, a document archive, a choir's sheet music. These programs seem to have nothing in common. But
+as soon as a second person is to use one of them, the same questions come up. Who is this? What may they see? What
+happens when two people change the same thing, one of them on a train without a connection? Who can read it along the way?
+How does somebody get everything out again, and how is it deleted when the law asks for it?
+
+None of these questions is about bookkeeping or music, and yet the answers are a large part of the work. They are also
+the part where mistakes hurt most: a forgotten check lets a stranger in, and encryption that is nearly right is wrong. A
+small project answers them as well as it can, beside what it actually wanted to do. The next one starts again from the
+beginning.
+
+A core that has to solve all this for itself can solve it for others, too. That is why kernoid is meant to be not only a
+system to run, but also a **foundation to build on**. What it needs itself, it makes in parts that others can take:
+accounts and logins, rights, encryption, synchronisation, search, and the evidence of who did what.
+
+### With a server, or without one
+
+Building on kernoid must not mean that everyone needs a kernoid server. Whoever keeps accounts for a choir at the kitchen
+table does not want to run a data centre. A program should be able to work in the way that suits it:
+
+- **With a server,** where an organisation already has one. The program takes its accounts and groups from there, and a
+  new colleague can use it on the first morning without anybody having set up anything twice.
+- **With a relay.** The data is on the devices of those who work with it. In between there is only a kind of post office,
+  which passes on sealed letters and can read none of them.
+- **With nothing at all,** on a single computer, or between two in the same room.
+
+Nobody should have to decide this for good on the first day. What begins alone on a laptop may later be shared, and the
+program remains the same.
+
+The thought behind it has a name. In 2019 four authors around the research group Ink & Switch called it *local-first*: the
+data belongs on the devices of the people whose data it is, and working together must not cost them that ownership [29].
+We think that this should be the easy way for a programmer, and not the one for which one needs a doctorate in
+cryptography.
+
+### What an organisation gains
+
+Programs on a common foundation know the same people. One place says who belongs to the choir's committee, and the
+archive, the accounts and the sheet music go by it. When somebody leaves, they leave everywhere. What the fourth chapter
+promises for mail and files then holds for programs that kernoid's makers have never heard of.
+
+### What it costs
+
+A common foundation is also a common risk. A mistake in it is a mistake in everything above it, and a change below can
+break what stands on top. So the parts have to be small enough to be understood one by one, described in open
+specifications, and tested harder than an ordinary program. And whoever takes only a part gives something up: with a
+login from kernoid and mail from elsewhere there are two systems again, and what lies between them has to be looked
+after.
+
+Nor can a foundation be thought up at a desk. The other projects of falkOSS build on it and are its first test: a document
+archive, bookkeeping, a home for source code, a cloud. What several of them need belongs in the foundation. What only one
+of them needs stays there. That is how the core remains a core.
+
+## 6. The vision
 
 A town of eight thousand people has two administrators. On Monday a new colleague starts at the registry office. One of
 the two enters a name and chooses a group. That is all. The mailbox is there, the calendar of the registry office, the
@@ -248,7 +301,7 @@ is one's own.
 If it succeeds, the large providers will still exist, and for many they will be the right choice. But it will be a
 choice, because the other path will no longer be a project of years.
 
-## 6. Why free and open
+## 7. Why free and open
 
 One could make such a system and sell it. It would be better than nothing, and it would be the same problem with a
 different name: a core that belongs to somebody else. The question from the first chapter, who holds the keys, has a
@@ -276,10 +329,10 @@ name. The core belongs to those who use it.
 
 There is public interest in this as well. In June 2026 the European Commission proposed a law on cloud and AI that is
 meant, among other things, to reduce dependencies on critical technologies and to give public buyers a common framework
-[29]. Whatever becomes of it, a rule can only ask for independence. Somebody has to build what one can be independent
+[30]. Whatever becomes of it, a rule can only ask for independence. Somebody has to build what one can be independent
 with.
 
-## 7. The name
+## 8. The name
 
 ```
 Kern    German      → core
@@ -378,7 +431,10 @@ Enhancing Technologies 2023(2), abstract. <https://arxiv.org/abs/2104.09462>
 
 [28] kernoid, credits. <https://github.com/kernoid/kernoid/blob/main/CREDITS.md>
 
-[29] European Parliament, Legislative Observatory, procedure 2026/0138(COD), *Cloud and AI Development Act*, summary of
+[29] Kleppmann, Wiggins, van Hardenberg, McGranaghan, *Local-first software: You own your data, in spite of the cloud*,
+Ink & Switch, April 2019. <https://www.inkandswitch.com/essay/local-first/>
+
+[30] European Parliament, Legislative Observatory, procedure 2026/0138(COD), *Cloud and AI Development Act*, summary of
 the proposal of 3 June 2026. <https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1903654>
 
 ---
