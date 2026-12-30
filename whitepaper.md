@@ -1,6 +1,6 @@
 ---
 title: kernoid
-subtitle: One core for email, identity and storage
+subtitle: One core for mail, identity and files – and everything built on it
 version: 0.5
 status: Draft
 ---

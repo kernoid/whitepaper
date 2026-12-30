@@ -3,12 +3,12 @@
 #let horizontalrule = line(length: 100%, stroke: 0.5pt + rgb("#C9D1D9"))
 #show: kernoid.with(
   title: "kernoid",
-  subtitle: "One core for email, identity and storage",
+  subtitle: "One core for mail, identity and files -- and everything built on it",
   version: "0.5",
   date: none,
   status: "Draft",
   stand: "2026-12-30",
-  rev: "d59d7b3",
+  rev: "e8ca1d6",
 )
 
 #emph[This paper says why kernoid exists and what it wants to become. What it can do today is in the #link("https://github.com/kernoid/kernoid")[main
