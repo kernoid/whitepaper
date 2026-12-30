@@ -182,7 +182,19 @@ nothing to synchronise. An account is created once. A group is at the same time 
 given the folder. When somebody leaves, one step ends the login, the mailbox and the access to the files, and no night
 has to pass before everyone knows.
 
-Around this sentence stand the principles by which kernoid is built:
+Nothing in this is new. How a letter crosses the internet, how somebody logs in, how a file is stored: these questions
+were answered long ago, in open standards and in good programs. What is missing is one place where the answers fit
+together. kernoid is therefore unspectacular on purpose. It does not want to invent the next big thing, but to do the
+ordinary things properly, once, so that nobody has to begin with them again.
+
+Why build anew what exists? Because a common account cannot be glued in between afterwards. This has a price: older
+programs have met decades of special cases, and kernoid has to earn that experience first.
+
+The questions are the same for a family, a school and a company with three hundred people. The answers need not be:
+one wants to administer nothing at all, another gets a hundred new pupils every summer, the third has to prove who was
+allowed to do what. The foundation is the same, and what stands on it may differ.
+
+These are the principles by which kernoid is built:
 
 - **One system, little beneath it.** One program to install, to update, to back up. Below it a database and a place for
   the content, nothing else. Everything that has to run beside it is something that can fail and that somebody has to
@@ -281,6 +293,10 @@ learn a new program for it, and nobody has to ask the old provider for permissio
 The sports club uses the same system, on a small computer or with somebody who runs it for twenty clubs. The treasurer's
 address belongs to the office and not to the person, and is passed on with it. The members' list is not lying in
 anybody's private mailbox.
+
+At the school a hundred children start after the summer holidays, and a hundred others have left. The office takes the
+list it keeps anyway. On the first day everyone has a login, and each class its folder and its calendar. Nobody has
+spent the last week of the holidays typing in names, and none of those who left can still open the class folder.
 
 A counselling centre writes to people who are afraid. What they write can be read by those two and by nobody else, not
 even by whoever operates the server. Nobody in the centre had to learn anything about cryptography for that.
