@@ -105,22 +105,28 @@ belongs to the organisation, and that all the others ask. A lightweight way of a
 called LDAP, and it is still in use today [13]. The habit of keeping people in one system and their mail in another
 is that old.
 
+Files and calendars followed the same path. WebDAV, a standard for keeping files on a server, appeared in 1999, and
+CalDAV, one for calendars, in 2007 [14]. Each was open, each was good, and each arrived by itself.
+
 Running all this took knowledge, time and nerves, and in the 2000s an offer appeared that was hard to refuse. In August
 2006 Google launched email, calendar and chat for whole organisations, "without the hassle of installing and maintaining
-software or hardware" [14]. In June 2011 Microsoft followed with Office 365, which put its mail server, its file
-storage and its office programs into one subscription [15]. One account opened everything. That was, and is, a real
+software or hardware" [15]. In June 2011 Microsoft followed with Office 365, which put its mail server, its file
+storage and its office programs into one subscription [16]. One account opened everything. That was, and is, a real
 achievement: not a list of functions, but the fact that the parts belong together.
 
 Many accepted. A study of universities found that those in the United States, the United Kingdom and the Netherlands
 often hand core functions to the cloud and did so long before the pandemic, while those in Germany, France, Austria and
-Switzerland had moved only to a limited extent [16]. It is not a law of nature, then. It depends on habits and on
+Switzerland had moved only to a limited extent [17]. It is not a law of nature, then. It depends on habits and on
 what people think an institution should do for itself.
 
 Free software did not stand still in the meantime. Mail servers became better, and identity became a field of its own:
-in February 2014 *OpenID Connect* was published, the standard by which one login opens many applications [17]. But
+in February 2014 *OpenID Connect* was published, the standard by which one login opens many applications [18]. But
 the free programs grew up one by one, each made by people who knew one thing very well. Every one of them brought its
 own accounts, because it could not know what would stand next to it. What the large providers sold as one thing
 remained, in the free world, a construction kit.
+
+So hardly any of the single questions is still open. For almost every one there is a standard, and a free program that
+follows it. What has not been answered in the open is how they become one.
 
 ## 3. What there is today
 
@@ -130,30 +136,30 @@ cannot offer is what the first chapter is about: a system that the organisation 
 another operator.
 
 **Stalwart** is a mail and collaboration server under a free licence, written in Rust, with all the protocols that
-matter: mail, calendars, contacts and files [18]. It shows how good free mail software can be. It can keep the
+matter: mail, calendars, contacts and files [19]. It shows how good free mail software can be. It can keep the
 accounts itself, or take them from a directory or an identity provider. Its documentation describes with care what that
 second way costs: every account is then also stored on the mail server; two-factor login and passkeys work only with its
 own directory; and with an identity provider connected over OpenID Connect alone, mail to somebody who has never signed
-in is rejected [19]. The cure is to let the identity provider push its accounts over, and that function is
-part of the paid edition, as are separate tenants with an identity system of their own [20].
+in is rejected [20]. The cure is to let the identity provider push its accounts over, and that function is
+part of the paid edition, as are separate tenants with an identity system of their own [21].
 
 **Zitadel** and **Keycloak** are identity providers: one login for many applications, with a second factor and the
 common standards. Zitadel was thought out for many organisations side by side and records every change as an event that
-stays [21]. Keycloak can be put in front of an existing directory [22]. Both do their job well. Mail is not
+stays [22]. Keycloak can be put in front of an existing directory [23]. Both do their job well. Mail is not
 that job: whoever runs them needs a mailbox from somewhere else. **authentik**, a third one, keeps a number of functions
 for its enterprise edition, among them the synchronisation of people to Google Workspace and Microsoft Entra ID and the
-detailed audit log [23].
+detailed audit log [24].
 
 **Nextcloud** is for many the first step out of the large clouds: files, calendars, contacts and much more, on a server
-of one's own. Its mail is a program for reading and writing. It works with existing mail servers [24], and one
+of one's own. Its mail is a program for reading and writing. It works with existing mail servers [25], and one
 of those has to be there.
 
 **openDesk** comes closest to a whole. It was put together for public administration and joins proven programs under one
-portal: Open-Xchange for mail and calendars, Nextcloud for files, Element for chat, Nubus for identity [25]. For
+portal: Open-Xchange for mail and calendars, Nextcloud for files, Element for chat, Nubus for identity [26]. For
 somebody who needs a complete workplace soon, it is a serious answer. How it holds together can be read in its
 description of the architecture. People are kept in a directory; a connector of its own carries them over to the mail
 program; the file service reads the groups twice a day, the wiki once a night, the project management every hour
-[26].
+[27].
 
 That is no carelessness. It is how separate systems are joined, and it follows from joining them:
 
@@ -173,7 +179,7 @@ own and takes up their evenings.
 There is one more hurdle. A mail server can be set up without a mistake, and its messages still land in the spam folder.
 The large mailbox providers set the rules. Since February 2024 Google has required every sender to prove their domain,
 to have correct entries in the address system of the internet and to encrypt the connection; whoever sends a lot must do
-more [27]. These are sensible rules against abuse. But they are many, they are spread over several places, and a
+more [28]. These are sensible rules against abuse. But they are many, they are spread over several places, and a
 new server's address has no history that anyone would trust. More than one attempt to leave ends here.
 
 ## 4. The idea
@@ -221,7 +227,7 @@ These are the principles by which kernoid is built:
 
 The idea did not come out of nowhere. Stalwart had shown that a mail server can be modern, and Zitadel how to think
 about identity for many organisations at once. kernoid began with parts of the one and still follows concepts of the
-other. It has since been written anew from the public specifications, and says by name what it owes to both [28].
+other. It has since been written anew from the public specifications, and says by name what it owes to both [29].
 
 What speaks against one system? That a fault can affect more at once, and that nobody is as good at everything as five
 specialists are at five things. Both are true. The answer to the first is care: tests, review from outside, a system
@@ -260,7 +266,7 @@ Nobody should have to decide this for good on the first day. What begins alone o
 program remains the same.
 
 The thought behind it has a name. In 2019 four authors around the research group Ink & Switch called it *local-first*: the
-data belongs on the devices of the people whose data it is, and working together must not cost them that ownership [29].
+data belongs on the devices of the people whose data it is, and working together must not cost them that ownership [30].
 We think that this should be the easy way for a programmer, and not the one for which one needs a doctorate in
 cryptography.
 
@@ -349,7 +355,7 @@ name. The core belongs to those who use it.
 
 There is public interest in this as well. In June 2026 the European Commission proposed a law on cloud and AI that is
 meant, among other things, to reduce dependencies on critical technologies and to give public buyers a common framework
-[30]. Whatever becomes of it, a rule can only ask for independence. Somebody has to build what one can be independent
+[31]. Whatever becomes of it, a rule can only ask for independence. Somebody has to build what one can be independent
 with.
 
 ## 8. The name
@@ -416,45 +422,49 @@ Delivered, Microsoft Announces Fixes*,
 
 [13] RFC 1487, *X.500 Lightweight Directory Access Protocol*, July 1993. <https://www.rfc-editor.org/rfc/rfc1487.html>
 
-[14] Google, *Google Launches Hosted Communications Services*, press release, 28 August 2006.
+[14] RFC 2518, *HTTP Extensions for Distributed Authoring – WEBDAV*, February 1999, and RFC 4791, *Calendaring Extensions
+to WebDAV (CalDAV)*, March 2007. <https://www.rfc-editor.org/rfc/rfc2518.html>,
+<https://www.rfc-editor.org/rfc/rfc4791.html>
+
+[15] Google, *Google Launches Hosted Communications Services*, press release, 28 August 2006.
 <https://googlepress.blogspot.com/2006/08/google-launches-hosted-communications_28.html>
 
-[15] Microsoft, *Microsoft Launches Office 365 Globally*, 28 June 2011.
+[16] Microsoft, *Microsoft Launches Office 365 Globally*, 28 June 2011.
 <https://news.microsoft.com/source/2011/06/28/microsoft-launches-office-365-globally/>
 
-[16] Fiebig et al., *Heads in the Clouds? Measuring Universities' Migration to Public Clouds*, Proceedings on Privacy
+[17] Fiebig et al., *Heads in the Clouds? Measuring Universities' Migration to Public Clouds*, Proceedings on Privacy
 Enhancing Technologies 2023(2), abstract. <https://arxiv.org/abs/2104.09462>
 
-[17] OpenID Foundation, *The OpenID Foundation Launches the OpenID Connect Standard*, 26 February 2014.
+[18] OpenID Foundation, *The OpenID Foundation Launches the OpenID Connect Standard*, 26 February 2014.
 <https://openid.net/the-openid-foundation-launches-the-openid-connect-standard/>
 
-[18] Stalwart, README. <https://github.com/stalwartlabs/stalwart>
+[19] Stalwart, README. <https://github.com/stalwartlabs/stalwart>
 
-[19] Stalwart, documentation, directories. <https://stalw.art/docs/auth/directories/>
+[20] Stalwart, documentation, directories. <https://stalw.art/docs/auth/directories/>
 
-[20] Stalwart, Enterprise edition, features. <https://stalw.art/enterprise/>
+[21] Stalwart, Enterprise edition, features. <https://stalw.art/enterprise/>
 
-[21] Zitadel, README. <https://github.com/zitadel/zitadel>
+[22] Zitadel, README. <https://github.com/zitadel/zitadel>
 
-[22] Keycloak, start page (single sign-on, user federation, standard protocols). <https://www.keycloak.org/>
+[23] Keycloak, start page (single sign-on, user federation, standard protocols). <https://www.keycloak.org/>
 
-[23] authentik, documentation, enterprise features. <https://docs.goauthentik.io/enterprise/enterprise-features/>
+[24] authentik, documentation, enterprise features. <https://docs.goauthentik.io/enterprise/enterprise-features/>
 
-[24] Nextcloud, Groupware. <https://nextcloud.com/groupware/>
+[25] Nextcloud, Groupware. <https://nextcloud.com/groupware/>
 
-[25] openDesk, product page. <https://www.opendesk.eu/en/product>
+[26] openDesk, product page. <https://www.opendesk.eu/en/product>
 
-[26] openDesk, documentation, architecture (LDAP group synchronization, provisioning).
+[27] openDesk, documentation, architecture (LDAP group synchronization, provisioning).
 <https://gitlab.opencode.de/bmi/opendesk/deployment/opendesk/-/blob/main/docs/architecture.md>
 
-[27] Google, *Email sender guidelines*. <https://support.google.com/a/answer/81126>
+[28] Google, *Email sender guidelines*. <https://support.google.com/a/answer/81126>
 
-[28] kernoid, credits. <https://github.com/kernoid/kernoid/blob/main/CREDITS.md>
+[29] kernoid, credits. <https://github.com/kernoid/kernoid/blob/main/CREDITS.md>
 
-[29] Kleppmann, Wiggins, van Hardenberg, McGranaghan, *Local-first software: You own your data, in spite of the cloud*,
+[30] Kleppmann, Wiggins, van Hardenberg, McGranaghan, *Local-first software: You own your data, in spite of the cloud*,
 Ink & Switch, April 2019. <https://www.inkandswitch.com/essay/local-first/>
 
-[30] European Parliament, Legislative Observatory, procedure 2026/0138(COD), *Cloud and AI Development Act*, summary of
+[31] European Parliament, Legislative Observatory, procedure 2026/0138(COD), *Cloud and AI Development Act*, summary of
 the proposal of 3 June 2026. <https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1903654>
 
 ---
