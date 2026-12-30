@@ -8,7 +8,7 @@
   date: none,
   status: "Draft",
   stand: "2026-12-30",
-  rev: "201d04c",
+  rev: "f8789a7",
 )
 
 #emph[This paper says why kernoid exists and what it wants to become. What it can do today is in the #link("https://github.com/kernoid/kernoid")[main
@@ -318,8 +318,14 @@ At the school a hundred children start after the summer holidays, and a hundred 
 list it keeps anyway. On the first day everyone has a login, and each class its folder and its calendar. Nobody has
 spent the last week of the holidays typing in names, and none of those who left can still open the class folder.
 
+A company with three hundred people is asked by an auditor who was allowed to change the accounts in March, and who
+had decided that. Somebody looks it up and answers the same afternoon. No one has to piece it together from the logs
+of five systems.
+
 A counselling centre writes to people who are afraid. What they write can be read by those two and by nobody else, not
-even by whoever operates the server. Nobody in the centre had to learn anything about cryptography for that.
+even by whoever operates the server. Those who have no key of their own open the message through a link, with a
+password agreed beforehand. That the two have written to each other can still be seen from outside, and the centre
+tells them so. Nobody there had to learn anything about cryptography for that.
 
 And a family has a mailbox, a calendar and its photos under its own name, on an address that it keeps, even when it
 changes the provider.
